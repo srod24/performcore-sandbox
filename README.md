@@ -1,10 +1,39 @@
-# PerformCore sandbox demo: "Need a quick answer?" AI helper
+# PerformCore sandbox: one-page landing page + "Need a quick answer?" AI helper
 
-A **demo-only** one-page copy of https://performcoregroup.com with an instant-answer helper at the top of the page,
-modeled on the "AI concierge" play from the Kerner Office video (Bob). It answers customer questions from a small
-PerformCore knowledge base and captures a name + phone number as a lead. No GoHighLevel anywhere.
+**Live (sandbox draft, same URL as before):** https://srod24.github.io/performcore-sandbox/  (leads view: `leads.html`)
 
-**Live demo:** https://srod24.github.io/performcore-sandbox/  (leads view: `leads.html`)
+A demo-only, high-converting ONE-PAGE landing page for PerformCore (Naples, FL; Collier and Lee counties). Not the real
+performcoregroup.com. Page order: sticky tap-to-call + phone at top, guarantee hero, "Need a quick answer?" chat,
+45-second video slot, problem > agitate > action copy with the guarantee, real-work photo strip, services, how a job runs,
+sample reviews, free-quote form, sticky call/quote bar on phones. The only two actions anywhere are **call** or **get a free quote**.
+
+## Swapping in Sean's real photos and video (one line each)
+All photo/video boxes are labeled placeholders. At the top of `public/index.html` there is a block:
+```js
+window.PC_PHOTOS = {
+  hero:        "",   // squeegee/Lambo hero        e.g. "photos/hero-lambo-squeegee.jpg"
+  video:       "",   // the 45-second .mp4         e.g. "photos/watch-45s.mp4"
+  videoPoster: "",   // video cover image (optional)
+  street1:     "",   // blue Lambo driving, shot 1
+  street2:     "",   // blue Lambo driving, shot 2
+  work1:       "",   // heat gun close-up
+  work2:       ""    // finished Lambo in the bay
+};
+```
+1. Put the file in `public/photos/`.
+2. Put its path between the quotes (e.g. `hero: "photos/hero-lambo-squeegee.jpg"`).
+3. Run `tools/publish_pages.sh` (or ask Sage to do it). The placeholder disappears and the photo fills the same slot.
+Recommended sizes are printed on each placeholder (hero 1600 px+ wide, work photos 4:3 at 1200 px+, street shots 16:10, video 16:9 mp4 under 50 MB).
+
+## Reviews
+The three review cards are **SAMPLE placeholders** (flagged on the card, under the cards, and in an HTML comment). Replace with real Google
+reviews before showing the page publicly.
+
+## Open items (need Sean)
+- Guarantee fine print (what "redo it free" covers, how long, film-maker warranty). The page says "Ask us for the details with your free quote";
+  the chat says it doesn't have the fine print and offers a callback.
+- Real photos and the 45-second video; real Google reviews.
+- Optional: a prices policy. No prices are on the site, so none are shown; the page and chat always offer a free exact quote.
 
 ## What it is and isn't
 - **Rule-based, not a live AI model.** No LLM key was available on the box. The bot (`public/bot.js`) is intent matching over
@@ -18,9 +47,9 @@ PerformCore knowledge base and captures a name + phone number as a lead. No GoHi
   the AS-1 line, reflectivity 25%/35%, +/-3% tolerance, compliance label on the door jamb).
 - Never asks for email. Never invents warranties, brands, hours, timing or payment terms: it says it doesn't have that
   and offers a quote callback instead.
-- **Leads are demo only.** They are saved in this browser (GitHub Pages mode) or in a JSON file on the server
+- **Leads are demo only.** (The landing page quote form and the chat both save here.) They are saved in this browser (GitHub Pages mode) or in a JSON file on the server
   (Node mode). Nothing is sent to the real quote form, Supabase, hello@ email, Life HQ, or by email/SMS to anyone.
-  The page's own quote form is re-pointed at the demo store (the real Supabase URL is removed).
+  The landing page has no connection to the real Supabase quote function.
 
 ## The 5 demo questions (tap-to-ask chips)
 1. How much to tint my car?
@@ -36,10 +65,9 @@ Web Speech API (iPhone Safari does).
 
 ## Layout
 ```
-public/            the site (static): index.html, bot.js, concierge.js/css, demo-api.js, leads.html, images/
+public/            the site (static): index.html, bot.js, concierge.js/css, demo-api.js, leads.html, photos/ (drop real photos here)
 server/server.js   optional zero-dependency Node server (shared leads across devices), used by the Fly option
-source/            saved copy of the live performcoregroup.com page the demo is built from
-tools/build_page.py  rebuilds public/index.html from source/ (re-run if you change the injection)
+source/            saved copy of the live performcoregroup.com page (the earlier version of this demo was built from it)
 tools/publish_pages.sh  publishes public/ to the gh-pages branch (GitHub Pages)
 test/bot.test.js   knowledge/behaviour tests: node test/bot.test.js
 screenshots-keep/  iPhone-size screenshots

@@ -40,6 +40,8 @@
       "Security and shatter protection is something you can ask us about; it's one of the options on our quote form. I don't have film specs or ratings in front of me, so I won't promise specifics. The team can go over what's possible for your glass.",
     process:
       "Here's how a job runs:\n**1. Site visit and measure.** We look at the glass, the sun exposure and what's bothering you.\n**2. Written quote.** Priced per square foot by film type, mixing films room by room if it makes sense.\n**3. Clean install.** Glass prepped, film applied, edges trimmed, floors protected.\n**4. Walkthrough.** We check every pane with you and go over cure time and care.\nNo guessing on price: you see every window, film and square foot before we start.",
+    guarantee:
+      "Our promise: the most thorough window tint in Naples, guaranteed, or we redo it free.",
     areaYes:
       "We serve **Collier and Lee counties**, and we're based in Naples, FL.",
     contact:
@@ -350,7 +352,7 @@
           if (/\b(how long|take all day|time frame|timeframe|turnaround|same day|same-day)\b/.test(t)) return offerLead("I don't have job-length times on hand, since it depends on the vehicle or how many windows. We measure first, then the quote and schedule are set. At the walkthrough we go over cure time and care.", ["Yes, get my quote"]);
           return offerLead("The first step is a quote request: we reply with next steps and a time to measure. I can't promise a date from here, but the team will set one with you.", ["Yes, get my quote"]);
         case "area": touch("area"); return offerLead(areaAnswer(t), ["Yes, get my quote"]);
-        case "warranty": touch("warranty question"); return defer(DEFER.warranty + " details");
+        case "warranty": touch("guarantee question"); return offerLead("Our promise is simple: **the most thorough window tint in Naples, guaranteed, or we redo it free.**\nI don't have the fine print in front of me (film maker warranty, what's covered, for how long), so I won't guess. The team will walk you through it with your free quote.", ["Yes, get my quote"]);
         case "brands": touch("film brands question"); return defer("our film brand and type list");
         case "hours": touch("hours question"); return offerLead("I don't have our hours on hand. Call " + PHONE + " or leave your number and the team will get back to you.", ["Yes, get my quote"]);
         case "payment": touch("payment question"); return defer("payment and deposit details");
