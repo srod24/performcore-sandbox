@@ -110,3 +110,15 @@ Frames pulled with ffmpeg from Sean's DJI clips (720p) in /workspace/performcore
 - ScreenRecording clip: skipped. It is a phone screen recording of the DJI camera app (app controls, settings and timeline on screen), low resolution, not clean footage.
 The video-slot heading now reads "Watch the work: 32 seconds on the blue Lamborghini" (it was "45 seconds", but the footage only supports 32 s).
 Mobile hero changed to a visible photo band on top with the copy below it (before, the photo sat behind a dark overlay).
+
+## V4 real still photos: commercial + marine (2026-12-07)
+Sources: /workspace/performcore-media/PerformCore-web/ (66 photos) and /workspace/performcore-media/PerformCore-new/ (7 commercial/marine photos).
+New web files (all 800x600, EXIF stripped):
+- photos/work-auto-wagoneer.jpg (IMG_3509, black Jeep Grand Wagoneer): gallery tile "Auto" + Auto service-row thumbnail
+- photos/work-commercial-office.jpg (photo-1048, two-story office building with dark window bands): gallery tile "Commercial" + Commercial row thumbnail
+- photos/work-marine-boat.jpg (IMG_4591, black boat with windshield at a dock): gallery tile "Marine" + Marine row thumbnail
+New Marine service row (wording: "Boat windshields and cabin glass. Free exact written quote.") and a Marine option in the quote form.
+The chat bot now recognizes boat/marine questions and answers with the same wording, no price.
+Hero unchanged: the blue Lambo with Sean (none of the 73 stills shows Sean working or the blue Lambo).
+To swap any of these: change the one line for that slot in the PC_PHOTOS block at the top of public/index.html.
+Previous version kept at source/landing-v3-before-v4.html.

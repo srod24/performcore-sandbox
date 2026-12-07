@@ -29,7 +29,13 @@ window.PC_PHOTOS = {
   street1:     "photos/street-1.jpg",               // blue Lambo driving, palm-lined road, shot 1 (DJI 0122)
   street2:     "photos/street-2.jpg",               // blue Lambo driving, palm-lined road, shot 2 (DJI 0116)
   work1:       "photos/work-heatgun.jpg",           // heat gun shrinking film on a door window (DJI 0065)
-  work2:       "photos/work-finished-lambo.jpg"     // blue Lambo in the shop bay (DJI 0059)
+  work2:       "photos/work-finished-lambo.jpg",    // blue Lambo in the shop bay (DJI 0059)
+  work3:       "photos/work-auto-wagoneer.jpg",     // black Jeep Grand Wagoneer with dark tint (IMG_3509)
+  work4:       "photos/work-commercial-office.jpg", // two-story commercial office building, dark window bands (photo-1048)
+  work5:       "photos/work-marine-boat.jpg",       // black boat with windshield at a dock (IMG_4591)
+  svcAuto:       "photos/work-auto-wagoneer.jpg",      // thumbnail in the Auto service row (same file as work3)
+  svcCommercial: "photos/work-commercial-office.jpg",  // thumbnail in the Commercial service row (same file as work4)
+  svcMarine:     "photos/work-marine-boat.jpg"         // thumbnail in the Marine service row (same file as work5)
 };
 </script>
 
@@ -151,13 +157,21 @@ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(1
 
 /* Real work gallery */
 .work{display:grid;gap:10px;grid-template-columns:1fr}
+.work .wtile{margin:0;position:relative}
+.work .wtile .ph{aspect-ratio:4/3}
+.work .wtile figcaption{position:absolute;left:0;bottom:0;z-index:2;background:var(--green);color:#0b140c;font:800 12px/1 var(--font-heading);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px}
 .work .ph{aspect-ratio:4/3}
 .work-cap{font:800 15px/1.3 var(--font-heading);margin:14px 0 0;text-align:center;text-transform:uppercase;letter-spacing:.06em;color:#e3e8e4}
 
 /* Services: stacked list rows with a number */
 .svc{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px;counter-reset:s}
-.svc a{counter-increment:s;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--panel);padding:16px 14px;text-decoration:none}
-.svc a:before{content:"0" counter(s);font:800 22px var(--font-heading);color:var(--green-hi)}
+/* Each row: [photo thumbnail or number] [text] [arrow] */
+.svc a{counter-increment:s;display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:center;background:var(--panel);padding:12px 14px 12px 12px;text-decoration:none}
+.svc a:before,.svc .svc-num:before{content:"0" counter(s);font:800 22px var(--font-heading);color:var(--green-hi)}
+.svc a:has(> .svc-ph,> .svc-num):before{content:none}
+.svc .svc-num{display:flex;align-items:center;justify-content:center}
+.svc .svc-ph{aspect-ratio:4/3;padding:0;border-width:1px;min-height:0}
+.svc .svc-ph b{display:none}
 .svc h3{font-size:18px;font-weight:800;text-transform:uppercase;margin-bottom:3px}.svc p{margin:0;color:var(--stone);font-size:14.5px}
 .svc .go{font:800 22px var(--font-heading);color:var(--green-hi)}
 
@@ -209,7 +223,7 @@ footer a{color:#e3e8e4}
   .chatband .pc-helper{padding:26px 32px 0}
   .proof .wrap{grid-template-columns:repeat(4,1fr)}
   .ben{grid-template-columns:repeat(4,1fr);gap:14px}
-  .work{grid-template-columns:1fr 1fr;gap:14px}.steps{grid-template-columns:repeat(4,1fr)}.rev{grid-template-columns:repeat(3,1fr);gap:14px}
+  .work{grid-template-columns:repeat(6,1fr);gap:14px}.work>*{grid-column:span 3}.work .wtile{grid-column:span 2}.steps{grid-template-columns:repeat(4,1fr)}.rev{grid-template-columns:repeat(3,1fr);gap:14px}
   .pas{grid-template-columns:repeat(3,1fr);gap:22px}.pas li{padding:0}
   .pas li:before{position:static;display:block;margin-bottom:10px}.pas li:after{display:none}
   .quote-grid{grid-template-columns:1fr 1fr;align-items:start;gap:36px}
@@ -250,7 +264,7 @@ footer a{color:#e3e8e4}
 
 </head>
 <body>
-<div class="sandbox">SANDBOX DRAFT: nothing here is sent to anyone. Photo boxes and reviews are placeholders. <a href="leads.html">Demo leads (<span id="pc-lead-count">0</span>)</a></div>
+<div class="sandbox">SANDBOX DRAFT: nothing here is sent to anyone. Real photos from PerformCore jobs. Reviews are samples. <a href="leads.html">Demo leads (<span id="pc-lead-count">0</span>)</a></div>
 
 <header class="topbar">
   <div class="wrap">
@@ -397,13 +411,16 @@ footer a{color:#e3e8e4}
 <section class="sec alt" aria-labelledby="wH">
   <div class="wrap">
     <p class="kicker">Real work</p>
-    <h2 class="big" id="wH">Real work on real cars in Naples.</h2>
+    <h2 class="big" id="wH">Real work on real cars, buildings and boats.</h2>
     <div class="work">
       <div class="ph" data-slot="work1" data-alt="Close-up of a yellow heat gun shrinking window film onto a car door window"><b>WORK PHOTO 1: heat gun on the door window</b><span>Close-up, 4:3 landscape, 1200 px wide or more</span></div>
       <div class="ph" data-slot="work2" data-alt="Finished baby-blue Lamborghini parked in the shop bay with tinted windows"><b>WORK PHOTO 2: the finished blue Lambo in the bay</b><span>4:3 landscape, 1200 px wide or more</span></div>
+      <figure class="wtile"><div class="ph" data-slot="work3" data-alt="Black Jeep Grand Wagoneer with dark tinted windows parked outside"><b>WORK PHOTO 3: auto</b></div><figcaption>Auto</figcaption></figure>
+      <figure class="wtile"><div class="ph" data-slot="work4" data-alt="Two-story commercial office building with dark tinted window bands and a palm tree in front"><b>WORK PHOTO 4: commercial</b></div><figcaption>Commercial</figcaption></figure>
+      <figure class="wtile"><div class="ph" data-slot="work5" data-alt="Black boat with a curved windshield docked on the water"><b>WORK PHOTO 5: marine</b></div><figcaption>Marine</figcaption></figure>
     </div>
     <div class="cta-strip">
-      <p class="cta-say">Want this finish on your car?</p>
+      <p class="cta-say">Want this finish on your car, building or boat?</p>
       <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
       <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
     </div>
@@ -414,11 +431,12 @@ footer a{color:#e3e8e4}
 <section class="sec" aria-labelledby="sH">
   <div class="wrap">
     <p class="kicker">What we tint</p>
-    <h2 class="big" id="sH">Cars, homes and businesses.</h2>
+    <h2 class="big" id="sH">Cars, homes, businesses and boats.</h2>
     <div class="svc">
-      <a href="#quote" data-service="Automotive"><div><h3>Auto</h3><p>Full vehicle, front doors, windshield strips, old-tint removal. Priced up front by vehicle size.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
-      <a href="#quote" data-service="Residential"><div><h3>Home</h3><p>Homes and new construction. Measured on site, priced per square foot by the film you pick.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
-      <a href="#quote" data-service="Commercial"><div><h3>Commercial</h3><p>Offices, gyms and plazas. Less heat and glare, scheduled around your hours.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a href="#quote" data-service="Automotive"><span class="ph svc-ph" data-slot="svcAuto" data-alt="Black Jeep Grand Wagoneer with dark tinted windows"></span><div><h3>Auto</h3><p>Full vehicle, front doors, windshield strips, old-tint removal. Priced up front by vehicle size.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a href="#quote" data-service="Residential"><span class="svc-num" aria-hidden="true"></span><div><h3>Home</h3><p>Homes and new construction. Measured on site, priced per square foot by the film you pick.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a href="#quote" data-service="Commercial"><span class="ph svc-ph" data-slot="svcCommercial" data-alt="Two-story commercial office building with dark tinted window bands"></span><div><h3>Commercial</h3><p>Offices, gyms and plazas. Less heat and glare, scheduled around your hours.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a href="#quote" data-service="Marine"><span class="ph svc-ph" data-slot="svcMarine" data-alt="Black boat with a curved windshield docked on the water"></span><div><h3>Marine</h3><p>Boat windshields and cabin glass. Free exact written quote.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="cta-strip">
       <p class="cta-say">Tap your type of job, or just call.</p>
@@ -485,7 +503,7 @@ footer a{color:#e3e8e4}
           <div><label for="q-phone">Best phone number</label><input id="q-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(239) 555-0123"></div>
           <div><label for="q-what">Vehicle or property (optional)</label><input id="q-what" type="text" maxlength="200" placeholder="Year, make and model, or the address"></div>
           <div><label for="q-svc">Service</label>
-            <select id="q-svc"><option value="">Choose one</option><option>Automotive</option><option>Residential</option><option>Commercial</option><option>Not sure / a mix</option></select></div>
+            <select id="q-svc"><option value="">Choose one</option><option>Automotive</option><option>Residential</option><option>Commercial</option><option>Marine</option><option>Not sure / a mix</option></select></div>
           <p class="qerr" id="q-err" role="alert"></p>
           <button class="btn btn-call" type="submit" id="q-btn">Get my free quote</button>
           <p class="qnote">No email needed. Free exact quote, no obligation.</p>

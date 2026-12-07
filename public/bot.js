@@ -24,6 +24,8 @@
       "Yes, residential is one of our three divisions: homes and new construction, for homeowners, builders and HOAs.\nWe measure on site and price **per square foot by the film you pick**. You can even mix films room by room if it makes sense.",
     com:
       "Yes, commercial is one of our three divisions: **offices, gyms and plazas**, and storefront glass too. We cut heat and glare for tenants and staff, and we schedule around your business hours.\nYou get a written quote, priced per square foot by film type, with every window and film listed before we start. For street-facing glass and storefronts we also have daytime privacy films.",
+    mar:
+      "Yes, we do marine too: **boat windshields and cabin glass**. We'll give you a free exact written quote for your boat.",
     builder:
       "We work with general contractors, builders, property managers and HOAs in Collier and Lee counties. Film goes in on your schedule, priced by square foot, with **one point of contact for the whole job**.",
     heat:
@@ -69,13 +71,14 @@
   function has(t, re) { return re.test(t); }
 
   var SVC = {
-    auto: /\b(car|cars|truck|trucks|suv|suvs|vehicle|vehicles|sedan|coupe|van|minivan|jeep|tesla|windshield|front doors?|doors|auto|automotive|toyota|ford|chevy|honda|bmw|mercedes|audi|lexus|dodge|ram|f-?150|mustang|corvette|camaro|rv|boat|motorcycle|driving|drive|dashboard)\b/,
+    auto: /\b(car|cars|truck|trucks|suv|suvs|vehicle|vehicles|sedan|coupe|van|minivan|jeep|tesla|windshield|front doors?|doors|auto|automotive|toyota|ford|chevy|honda|bmw|mercedes|audi|lexus|dodge|ram|f-?150|mustang|corvette|camaro|rv|motorcycle|driving|drive|dashboard)\b/,
     res: /\b(home|homes|house|houses|residential|condo|condos|apartment|villa|lanai|patio|sliding|bedroom|living room|kitchen|my windows|hoa|new construction|pool|garage door)\b/,
+    mar: /\b(boat|boats|marine|yacht|yachts|vessel|pontoon|cabin cruiser)\b/,
     com: /\b(office|offices|commercial|storefront|store|shop|restaurant|gym|plaza|tenant|tenants|retail|business|building|salon|clinic|warehouse|property manager)\b/
   };
   function svcOf(t) {
     var hit = [];
-    ["auto", "res", "com"].forEach(function (k) { if (SVC[k].test(t)) hit.push(k); });
+    ["mar", "auto", "res", "com"].forEach(function (k) { if (SVC[k].test(t)) hit.push(k); });
     return hit.length === 1 ? hit[0] : (hit[0] || null);
   }
 
@@ -207,7 +210,7 @@
     };
 
     function interest() {
-      var base = ctx.svc === "auto" ? "Automotive" : ctx.svc === "res" ? "Residential" : ctx.svc === "com" ? "Commercial" : "General";
+      var base = ctx.svc === "auto" ? "Automotive" : ctx.svc === "res" ? "Residential" : ctx.svc === "com" ? "Commercial" : ctx.svc === "mar" ? "Marine" : "General";
       var extra = [];
       if (ctx.vehicle) extra.push(ctx.vehicle);
       if (ctx.job) extra.push(ctx.job);
@@ -364,6 +367,7 @@
       if (s === "auto" || (ctx.svc === "auto" && SVC.auto.test(t))) { touch("automotive"); return offerLead(KB.auto, ["How much to tint my car?", "What tint is legal in Florida?"].slice(0, 1).concat(["Yes, get my quote"])); }
       if (s === "res") { touch("residential"); return offerLead(KB.res, ["Will film really cool my house?", "Yes, get my quote"]); }
       if (s === "com") { touch("commercial"); return offerLead(KB.com, ["Yes, get my quote"]); }
+      if (s === "mar") { touch("marine"); return offerLead(KB.mar, ["Yes, get my quote"]); }
 
       // Bare phone number outside a flow: treat as callback request
       if (extractPhone(text)) {
@@ -390,6 +394,7 @@
       if (ctx.svc === "com") {
         return offerLead("For buildings, you get a **written quote priced per square foot by film type**, with every window, film and square foot listed before we start.\nI can't give a number without knowing the glass and film.", ["Yes, get my quote"]);
       }
+      if (ctx.svc === "mar") { touch("marine"); return offerLead(KB.mar, ["Yes, get my quote"]); }
       ctx.awaiting = "svcpick";
       return { text: "Happy to help. Pricing depends on the job: cars and trucks are priced up front by vehicle size, and homes and buildings are priced per square foot by film type. I don't want to guess a number, and quotes are free.\nWhat's it for?", quick: ["My car or truck", "My home", "My business"] };
     }
