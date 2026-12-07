@@ -1,2 +1,6 @@
 data/
 node_modules/
+
+# raw camera files never go in the repo
+*.mov
+*.MOV

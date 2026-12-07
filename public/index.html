@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;600;800&display=swap">
+<link rel="preload" as="image" href="photos/hero-lambo-squeegee.jpg" fetchpriority="high">
 <link rel="stylesheet" href="concierge.css">
 <script src="demo-api.js"></script>
 
@@ -21,13 +22,14 @@
   ===================================================================== -->
 <script>
 window.PC_PHOTOS = {
-  hero:        "",   // Sean squeegeeing the baby-blue Lamborghini   e.g. "photos/hero-lambo-squeegee.jpg"
-  video:       "",   // the 45-second video (.mp4)                    e.g. "photos/watch-45s.mp4"
-  videoPoster: "",   // cover image for the video (optional)          e.g. "photos/watch-45s-cover.jpg"
-  street1:     "",   // blue Lambo driving, palm-lined road, shot 1   e.g. "photos/street-1.jpg"
-  street2:     "",   // blue Lambo driving, palm-lined road, shot 2   e.g. "photos/street-2.jpg"
-  work1:       "",   // heat gun shrinking film on a door window      e.g. "photos/work-heatgun.jpg"
-  work2:       ""    // finished blue Lambo parked in the shop bay    e.g. "photos/work-finished-lambo.jpg"
+  hero:        "photos/hero-lambo-squeegee.jpg",   // Sean working on the baby-blue Lamborghini (frame from DJI clip 0061)
+  video:       "media/watch-work.mp4",              // 32-second muted loop: shop, Sean at work, heat gun, street driving
+  videoWebm:   "media/watch-work.webm",             // same clip, WebM (smaller download for browsers that support it)
+  videoPoster: "photos/watch-work-poster.jpg",      // cover image shown before the clip loads
+  street1:     "photos/street-1.jpg",               // blue Lambo driving, palm-lined road, shot 1 (DJI 0122)
+  street2:     "photos/street-2.jpg",               // blue Lambo driving, palm-lined road, shot 2 (DJI 0116)
+  work1:       "photos/work-heatgun.jpg",           // heat gun shrinking film on a door window (DJI 0065)
+  work2:       "photos/work-finished-lambo.jpg"     // blue Lambo in the shop bay (DJI 0059)
 };
 </script>
 
@@ -216,23 +218,23 @@ footer a{color:#e3e8e4}
   .cta-strip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}.cta-strip .trust-line{grid-column:1/-1;margin-top:0}
 }
 
-/* Mobile hero: photo slot is full-bleed BEHIND the copy (no extra height), so the chat is visible above the fold */
+/* Mobile hero: a visible photo band on top, then the copy on solid dark. Keeps the photo readable in sun. */
 @media (max-width:767px){
-  .hero{display:grid}
-  .hero .ph{position:absolute;inset:0;min-height:0;z-index:0;align-items:flex-start;justify-content:flex-end;padding:12px 12px;text-align:right;flex-direction:row;gap:6px}
-  .hero .ph .ico{width:16px;height:16px;margin:0}
-  .hero .ph b{font-size:9.5px;letter-spacing:.05em;max-width:none}
-  .hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,13,12,.55) 0%,rgba(12,13,12,.86) 45%,rgba(12,13,12,.97) 100%)}
-  .hero-copy{z-index:1;padding:26px 18px 22px}
+  .hero{display:block}
+  .hero .ph{position:relative;inset:auto;z-index:0;height:180px;min-height:0;border:0;border-bottom:3px solid var(--green)}
+  .hero .ph.has-img{border-bottom:3px solid var(--green)}
+  .hero .ph .real{object-position:42% 50%}
+  .hero:after{display:none}
+  .hero-copy{padding:14px 18px 14px}
   .hero-copy:before{display:none}
-  .hero h1{font-size:clamp(1.8rem,7.9vw,2.4rem);margin-bottom:10px}
-  .hero-copy{padding-top:34px}
-  .hero .sub{font-size:15.5px;margin-bottom:12px}
-  .hero .btn-call{min-height:58px}
+  .hero h1{font-size:clamp(1.6rem,7.2vw,2.2rem);margin-bottom:8px}
+  .hero .sub{font-size:15px;margin-bottom:10px}
+  .hero .btn-call{min-height:56px}
   .hero .btns{gap:8px}
-  .trust-line{margin-top:10px}
+  .trust-line{margin-top:8px}
+  .badge{margin-bottom:6px}
   .sandbox{font-size:11px}
-  /* compact chat so its input and chips fit on the first screen */
+  /* compact chat */
   .chatband{padding-bottom:26px}
   .pc-card{padding:16px 14px 12px}
   .pc-title{font-size:1.55rem;margin:6px 0 4px}
@@ -242,6 +244,7 @@ footer a{color:#e3e8e4}
   .pc-chip{padding:8px 12px;min-height:40px;font-size:13.5px}
   .pc-form{margin-top:8px}
 }
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 
@@ -348,8 +351,8 @@ footer a{color:#e3e8e4}
 <section class="sec alt vid" id="video" aria-labelledby="vh">
   <div class="wrap">
     <div class="wrapv">
-      <p class="kicker">Meet your tint guy</p>
-      <h2 class="big" id="vh">Watch: 45 seconds and I'll prove I'm your tint guy</h2>
+      <p class="kicker">Watch the work</p>
+      <h2 class="big" id="vh">Watch the work: 32 seconds on the blue Lamborghini</h2>
       <div class="ph v" data-slot="video" data-alt="">
         <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></div>
         <b>VIDEO: 45 seconds, Sean to camera</b>
@@ -527,8 +530,19 @@ footer a{color:#e3e8e4}
     var el;
     if (key === "video") {
       el = document.createElement("video");
-      el.controls = true; el.setAttribute("playsinline", ""); el.preload = "metadata"; el.src = src;
-      if (P.videoPoster) el.poster = P.videoPoster;
+      el.muted = true; el.defaultMuted = true; el.loop = true; el.controls = true;
+      el.setAttribute("muted", ""); el.setAttribute("playsinline", ""); el.setAttribute("webkit-playsinline", "");
+      el.setAttribute("preload", "none"); el.setAttribute("aria-label", "Muted looping clip of the blue Lamborghini tint job");
+      if (P.videoWebm) { var w = document.createElement("source"); w.src = P.videoWebm; w.type = "video/webm"; el.appendChild(w); }
+      var m = document.createElement("source"); m.src = src; m.type = "video/mp4"; el.appendChild(m);
+      // Lazy: only start downloading/playing when the clip is near the screen; pause when it scrolls away.
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { if (el.preload === "none") { if (P.videoPoster) el.poster = P.videoPoster; el.preload = "auto"; el.load(); } if (!reduce) { var p = el.play(); if (p && p.catch) p.catch(function () {}); } }
+          else if (!el.paused) el.pause();
+        }, { rootMargin: "200px 0px", threshold: 0.25 }).observe(slot);
+      }
     } else {
       el = document.createElement("img"); el.src = src; el.alt = slot.getAttribute("data-alt") || ""; el.loading = key === "hero" ? "eager" : "lazy";
     }

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E1E1E">
+<title>PerformCore | Window Tint in Naples, guaranteed (sandbox draft)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="concierge.css">
+<script src="demo-api.js"></script>
+
+<!-- =====================================================================
+  PHOTO & VIDEO SLOTS: swap a placeholder for a real file with ONE line.
+  1. Put the file in the photos/ folder (same folder level as this page).
+  2. Put its path between the quotes below. Leave "" to keep the placeholder.
+  Recommended sizes are written on each placeholder.
+  ===================================================================== -->
+<script>
+window.PC_PHOTOS = {
+  hero:        "",   // Sean squeegeeing the baby-blue Lamborghini   e.g. "photos/hero-lambo-squeegee.jpg"
+  video:       "",   // the 45-second video (.mp4)                    e.g. "photos/watch-45s.mp4"
+  videoPoster: "",   // cover image for the video (optional)          e.g. "photos/watch-45s-cover.jpg"
+  street1:     "",   // blue Lambo driving, palm-lined road, shot 1   e.g. "photos/street-1.jpg"
+  street2:     "",   // blue Lambo driving, palm-lined road, shot 2   e.g. "photos/street-2.jpg"
+  work1:       "",   // heat gun shrinking film on a door window      e.g. "photos/work-heatgun.jpg"
+  work2:       ""    // finished blue Lambo parked in the shop bay    e.g. "photos/work-finished-lambo.jpg"
+};
+</script>
+
+<style>
+/* PerformCore V2: dark premium look in the real site's brand (charcoal #1E1E1E, graphite #2B2E2C, mist #F3F5F2, green #4CAF50 / #2E7D32;
+   Montserrat headings, Manrope body). Every section ends in the same call + quote action. */
+:root{--ink:#0C0D0C;--charcoal:#1E1E1E;--panel:#171917;--graphite:#2B2E2C;--mist:#F3F5F2;--stone:#D9DED8;--slate:#5E6660;--green:#4CAF50;--green-hi:#63C766;--green-deep:#2E7D32;
+--line:#2f3431;--font-heading:Montserrat,"Helvetica Neue",Arial,sans-serif;--font-body:Manrope,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--mist);font:400 16px/1.5 var(--font-body);overflow-x:hidden}
+img,video{max-width:100%;display:block}a{color:inherit}h1,h2,h3{font-family:var(--font-heading);margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.kicker{display:flex;align-items:center;gap:10px;font:800 12px/1 var(--font-heading);letter-spacing:.16em;text-transform:uppercase;color:var(--green-hi);margin:0 0 12px}
+.kicker:before{content:"";width:28px;height:3px;background:var(--green);transform:skewX(-24deg)}
+h2.big{font-size:clamp(1.75rem,7.2vw,2.7rem);line-height:1.05;letter-spacing:-.6px;font-weight:800;text-transform:uppercase;margin:0 0 14px}
+.lead{font-size:17px;color:var(--stone);margin:0 0 18px}
+
+/* Buttons: one primary (call, solid green) + one secondary (free quote, outline). Cut-corner shape = the brand signature. */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border:0;font:800 16px/1 var(--font-heading);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:center;
+clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-call{background:var(--green);color:#06170a;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.btn-call:active{background:var(--green-hi)}
+.btn-quote{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btns{display:flex;flex-direction:column;gap:10px}
+.trust-line{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font:700 13px/1.3 var(--font-body);color:var(--stone)}
+.trust-line li:before{content:"\2713";color:var(--green-hi);font-weight:800;margin-right:6px}
+
+/* Repeated end-of-section action strip */
+.cta-strip{margin-top:28px;padding:16px;background:linear-gradient(135deg,#1b221c,#141614);border:1px solid #33413a;border-left:4px solid var(--green);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.cta-strip .cta-say{margin:0 0 12px;font:800 15px/1.3 var(--font-heading);color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.cta-strip .trust-line{margin-top:10px;font-size:12.5px}
+
+/* Sandbox banner + header */
+.sandbox{background:#151815;color:#c9d2cb;font:700 11.5px/1.35 var(--font-body);padding:6px 14px;padding-top:max(6px,env(safe-area-inset-top));text-align:center;border-bottom:1px solid var(--line);letter-spacing:.03em}
+.sandbox a{color:var(--green-hi);text-decoration:underline;white-space:nowrap}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(12,13,12,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.logo{display:flex;align-items:center;gap:9px;font:800 20px/1 var(--font-heading);letter-spacing:-.4px;color:#fff;text-decoration:none}
+.logo i{width:22px;height:22px;border:1.5px solid var(--mist);border-radius:4px;position:relative;flex:none}
+.logo i:after{content:"";position:absolute;left:3px;right:3px;top:9px;height:3px;background:var(--green)}
+.topcall{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:var(--green);color:#06170a;font:800 15px/1 var(--font-heading);text-decoration:none;white-space:nowrap;
+clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.topcall svg{width:17px;height:17px}
+
+/* Photo / video placeholders */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#1c211d 0%,#2c3530 55%,#121513 100%);border:2px dashed #4d5a52;color:var(--stone);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.ph:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,rgba(255,255,255,.028) 0 14px,transparent 14px 28px);pointer-events:none}
+.ph b{position:relative;z-index:1;display:block;font:800 13px/1.3 var(--font-heading);letter-spacing:.06em;text-transform:uppercase;color:#fff;max-width:28ch}
+.ph span{position:relative;z-index:1;display:block;margin-top:8px;font:600 12px/1.4 var(--font-body);color:#a9b5ac;max-width:34ch}
+.ph .ico{position:relative;z-index:1;width:38px;height:38px;margin-bottom:10px;color:var(--green-hi)}
+.ph.has-img{border:0;padding:0;background:#000}.ph.has-img:after{display:none}
+.ph.has-img>*:not(.real){display:none}
+.ph .real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* HERO: full-bleed, headline + CTAs overlaid; chat follows straight after */
+.hero{position:relative;background:var(--ink)}
+.hero .ph{border:0;min-height:150px;justify-content:flex-start;padding-top:26px}
+.hero .ph .ico{width:26px;height:26px;margin-bottom:6px}.hero .ph b{font-size:11px}.hero .ph span{display:none}
+.hero-copy{position:relative;padding:22px 18px 26px;max-width:1080px;margin:0 auto}
+.hero-copy:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--green) 0 34%,transparent 34%)}
+.badge{display:inline-flex;align-items:center;gap:8px;color:#dff5e0;font:800 12px/1 var(--font-heading);letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+.badge svg{width:16px;height:16px;color:var(--green-hi)}
+.hero h1{font-size:clamp(2.05rem,9.2vw,3.6rem);line-height:1;letter-spacing:-1px;font-weight:800;text-transform:uppercase;margin:0 0 12px}
+.hero h1 em{font-style:normal;color:var(--green-hi);display:block}
+.hero .sub{font-size:16.5px;line-height:1.45;color:#e3e8e4;margin:0 0 18px}
+.hero .btns .btn{width:100%}
+.hero .btn-call{min-height:62px;font-size:18px}
+
+/* CHAT: docked like a car's instrument screen */
+.chatband{background:var(--ink);padding:0 0 30px}
+.chatband .pc-helper{padding:0 14px;background:transparent}
+.pc-card{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid #3a443d;border-radius:0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));box-shadow:none;position:relative}
+.pc-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--green) 0 40%,transparent 40%)}
+.pc-title{text-transform:uppercase;letter-spacing:-.3px}
+.pc-chip{border-radius:0;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.pc-input{border-radius:0}.pc-iconbtn{border-radius:0}
+
+/* PROOF STRIP (site's film counter + facts) */
+.proof{background:var(--charcoal);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof .wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);padding:0}
+.stat{background:var(--charcoal);padding:16px 14px}
+.stat b{display:block;font:800 clamp(1.25rem,5.5vw,1.9rem)/1 var(--font-heading);color:#fff;letter-spacing:-.5px}
+.stat b em{font-style:normal;color:var(--green-hi)}
+.stat>span{display:block;margin-top:6px;font:600 12.5px/1.35 var(--font-body);color:var(--stone)}
+
+/* Sections */
+.sec{padding:44px 0;border-bottom:1px solid var(--line)}
+.sec.alt{background:#111311}
+
+/* Benefit comparison: 2x2 spec grid on phones */
+.ben{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.bcard{background:var(--panel);border:1px solid #343b36;padding:16px 14px;display:flex;flex-direction:column;position:relative;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.bcard:before{content:"";position:absolute;top:0;left:0;width:38px;height:4px;background:var(--green)}
+.bcard svg{width:30px;height:30px;color:var(--green-hi);margin:6px 0 10px}
+.bcard h3{font-size:17px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+.bcard p{margin:0 0 12px;color:var(--stone);font-size:14px;flex:1}
+.bcard a{font:800 13px/1.2 var(--font-heading);color:var(--green-hi);text-decoration:none;text-transform:uppercase;letter-spacing:.04em;padding:6px 0;min-height:32px}
+.bnote{margin:12px 0 0;font:600 12px/1.4 var(--font-body);color:#a9b5ac}
+
+/* Video */
+.vid .ph.v{aspect-ratio:16/9;min-height:190px}
+.vid .strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.vid .strip .ph{aspect-ratio:16/10;padding:10px}.vid .strip .ph b{font-size:11px}.vid .strip .ph span{display:none}
+.play{position:relative;z-index:1;width:62px;height:62px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin-bottom:12px}.play svg{width:26px;height:26px;color:#06170a;margin-left:3px}
+
+/* Problem > agitate > next step: numbered rails */
+.pas{list-style:none;padding:0;margin:8px 0 0;counter-reset:p;display:grid;gap:0}
+.pas li{counter-increment:p;position:relative;padding:0 0 22px 56px}
+.pas li:before{content:"0" counter(p);position:absolute;left:0;top:0;font:800 26px/1 var(--font-heading);color:var(--green-hi);letter-spacing:-1px}
+.pas li:after{content:"";position:absolute;left:16px;top:32px;bottom:6px;width:2px;background:#2c332e}
+.pas li:last-child:after{display:none}
+.pas .tag{display:block;font:800 11px/1 var(--font-heading);letter-spacing:.14em;text-transform:uppercase;color:#a9b5ac;margin-bottom:5px}
+.pas h3{font-size:18px;font-weight:800;text-transform:uppercase;margin-bottom:4px}
+.pas p{margin:0;color:var(--stone);font-size:15.5px}
+.guarantee{background:var(--green);color:#06170a;padding:18px 18px;margin-top:6px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.guarantee h3{font-size:1.2rem;line-height:1.15;text-transform:uppercase;margin-bottom:4px}.guarantee p{margin:0;font-weight:600}
+
+/* Real work gallery */
+.work{display:grid;gap:10px;grid-template-columns:1fr}
+.work .ph{aspect-ratio:4/3}
+.work-cap{font:800 15px/1.3 var(--font-heading);margin:14px 0 0;text-align:center;text-transform:uppercase;letter-spacing:.06em;color:#e3e8e4}
+
+/* Services: stacked list rows with a number */
+.svc{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px;counter-reset:s}
+.svc a{counter-increment:s;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--panel);padding:16px 14px;text-decoration:none}
+.svc a:before{content:"0" counter(s);font:800 22px var(--font-heading);color:var(--green-hi)}
+.svc h3{font-size:18px;font-weight:800;text-transform:uppercase;margin-bottom:3px}.svc p{margin:0;color:var(--stone);font-size:14.5px}
+.svc .go{font:800 22px var(--font-heading);color:var(--green-hi)}
+
+/* Steps: horizontal on desktop, stacked on phones */
+.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border-top:3px solid var(--green);padding:14px 14px 16px}
+.steps li:before{content:"STEP 0" counter(s);display:block;font:800 11px var(--font-heading);letter-spacing:.14em;color:var(--green-hi);margin-bottom:6px}
+.steps b{display:block;font:800 16px var(--font-heading);color:#fff;margin-bottom:2px;text-transform:uppercase}.steps span{color:var(--stone);font-size:15px}
+
+/* Reviews (SAMPLE) */
+.rev{display:grid;gap:10px}
+.rcard{background:var(--panel);border:1px solid #343b36;padding:16px;position:relative}
+.rcard:before{content:"\201C";position:absolute;right:14px;top:2px;font:800 60px/1 Georgia,serif;color:#2b3a2f}
+.stars{color:#ffc93c;letter-spacing:2px;font-size:16px}
+.rcard p{margin:6px 0 10px;font-size:15.5px;color:#eef2ef}.rcard small{color:var(--stone);font-weight:700}
+.sample{display:inline-block;background:#ffc93c;color:#1a1400;padding:3px 8px;font:800 10px/1 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.sample-note{margin:14px 0 0;font:600 12.5px/1.4 var(--font-body);color:#c9d2cb;text-align:center}
+
+/* Quote form: light card for max readability */
+.quote-grid{display:grid;gap:18px}
+.qform{background:#fff;color:var(--charcoal);padding:20px 18px;display:grid;gap:12px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.qform label{font:800 13px var(--font-heading);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.qform input,.qform select{width:100%;height:52px;border-radius:0;border:2px solid #8d9790;padding:0 14px;font:400 16px var(--font-body);background:#fff;color:var(--charcoal);-webkit-appearance:none;appearance:none}
+.qform select{background-image:linear-gradient(45deg,transparent 50%,#333 50%),linear-gradient(135deg,#333 50%,transparent 50%);background-position:calc(100% - 20px) 23px,calc(100% - 14px) 23px;background-size:6px 6px;background-repeat:no-repeat}
+.qform input:focus,.qform select:focus{outline:none;border-color:var(--green-deep);box-shadow:0 0 0 3px rgba(76,175,80,.35)}
+.qform .btn{width:100%}
+.qnote{font:600 13px/1.4 var(--font-body);color:#3d4540;margin:0;text-align:center}
+.qerr{color:#b3261e;font:700 14px var(--font-body);min-height:18px;margin:0}
+.qdone{background:#fff;color:var(--charcoal);padding:24px 20px;text-align:center}
+.qdone h3{font-size:1.4rem;margin-bottom:6px}.qdone p{margin:0 0 14px;color:#3d4540}
+.demo-note{margin:12px 0 0;font:600 12px/1.4 var(--font-body);color:#a9b5ac}
+
+footer{background:#080908;color:#a9b5ac;padding:28px 0 120px;font-size:14px}
+footer a{color:#e3e8e4}
+
+/* Sticky tap-to-call bar (phones) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.3fr 1fr;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:rgba(8,9,8,.96);border-top:1px solid #2f3431;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sticky .btn{min-height:52px;padding:0 10px;font-size:15px}
+
+@media (min-width:768px){
+  .sec{padding:72px 0}.wrap{padding:0 32px}
+  .btns{flex-direction:row}.hero .btns .btn{width:auto}
+  .hero{display:grid}.hero .ph{position:absolute;inset:0;min-height:0;z-index:0;justify-content:flex-start;align-items:flex-end;padding:20px 32px}
+  .hero-copy{z-index:1;padding:120px 32px 60px}
+  .hero-copy:before{display:none}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,13,12,.95) 0%,rgba(12,13,12,.75) 45%,rgba(12,13,12,.25) 100%);z-index:0;pointer-events:none}
+  .hero-copy{max-width:1080px}
+  .hero-copy>*{max-width:640px}
+  .chatband .pc-helper{padding:26px 32px 0}
+  .proof .wrap{grid-template-columns:repeat(4,1fr)}
+  .ben{grid-template-columns:repeat(4,1fr);gap:14px}
+  .work{grid-template-columns:1fr 1fr;gap:14px}.steps{grid-template-columns:repeat(4,1fr)}.rev{grid-template-columns:repeat(3,1fr);gap:14px}
+  .pas{grid-template-columns:repeat(3,1fr);gap:22px}.pas li{padding:0}
+  .pas li:before{position:static;display:block;margin-bottom:10px}.pas li:after{display:none}
+  .quote-grid{grid-template-columns:1fr 1fr;align-items:start;gap:36px}
+  .sticky{display:none}footer{padding-bottom:40px}
+  .vid .wrapv{max-width:820px}
+  .cta-strip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}.cta-strip .trust-line{grid-column:1/-1;margin-top:0}
+}
+
+/* Mobile hero: photo slot is full-bleed BEHIND the copy (no extra height), so the chat is visible above the fold */
+@media (max-width:767px){
+  .hero{display:grid}
+  .hero .ph{position:absolute;inset:0;min-height:0;z-index:0;align-items:flex-start;justify-content:flex-end;padding:12px 12px;text-align:right;flex-direction:row;gap:6px}
+  .hero .ph .ico{width:16px;height:16px;margin:0}
+  .hero .ph b{font-size:9.5px;letter-spacing:.05em;max-width:none}
+  .hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,13,12,.55) 0%,rgba(12,13,12,.86) 45%,rgba(12,13,12,.97) 100%)}
+  .hero-copy{z-index:1;padding:26px 18px 22px}
+  .hero-copy:before{display:none}
+  .hero h1{font-size:clamp(1.8rem,7.9vw,2.4rem);margin-bottom:10px}
+  .hero-copy{padding-top:34px}
+  .hero .sub{font-size:15.5px;margin-bottom:12px}
+  .hero .btn-call{min-height:58px}
+  .hero .btns{gap:8px}
+  .trust-line{margin-top:10px}
+  .sandbox{font-size:11px}
+  /* compact chat so its input and chips fit on the first screen */
+  .chatband{padding-bottom:26px}
+  .pc-card{padding:16px 14px 12px}
+  .pc-title{font-size:1.55rem;margin:6px 0 4px}
+  .pc-sub{font-size:13.5px;margin-bottom:8px}
+  .pc-log{min-height:56px;max-height:110px}
+  .pc-chips{margin:8px 0 2px;gap:6px}
+  .pc-chip{padding:8px 12px;min-height:40px;font-size:13.5px}
+  .pc-form{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<div class="sandbox">SANDBOX DRAFT: nothing here is sent to anyone. Photo boxes and reviews are placeholders. <a href="leads.html">Demo leads (<span id="pc-lead-count">0</span>)</a></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>PerformCore</a>
+    <a class="topcall" href="tel:+12392969853" aria-label="Call PerformCore at (239) 296-9853"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>(239) 296-9853</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- 1. HERO (full-bleed photo slot) -->
+<section class="hero" aria-labelledby="h1">
+  <div class="ph" data-slot="hero" data-alt="Sean squeegeeing window film onto a baby-blue Lamborghini Huracan in the shop">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>
+    <b>HERO PHOTO: Sean tinting the blue Lamborghini</b>
+    <span>Background photo, 1600 px wide or more</span>
+  </div>
+  <div class="hero-copy">
+    <p class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Naples, FL · Collier &amp; Lee counties</p>
+    <h1 id="h1">The most thorough window tint in Naples.<em>Guaranteed, or we redo it free.</em></h1>
+    <p class="sub">Beat heat, glare, UV, and fading. Auto, home, and commercial.</p>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+12392969853"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 296-9853</a>
+      <a class="btn btn-quote" href="#quote">Get my free quote</a>
+    </div>
+    <ul class="trust-line"><li>Free exact quote</li><li>No email needed</li></ul>
+  </div>
+</section>
+
+<!-- 6. AI CHAT near the top -->
+<section class="chatband" id="ask" aria-label="Ask a question">
+  <div class="pc-helper" id="pc-helper" >
+    <div class="pc-card" id="pc-card">
+      <span class="pc-badge"><i></i>PerformCore AI helper</span>
+      <h2 class="pc-title" id="pc-title">Need a quick answer?</h2>
+      <p class="pc-sub">Ask about price, Florida tint law, or how a job works. Instant answers, no email needed.</p>
+      <div class="pc-log" id="pc-log" role="log" aria-live="polite" aria-label="Chat with the PerformCore helper"></div>
+      <div class="pc-chips" id="pc-chips"></div>
+      <form class="pc-form" id="pc-form" autocomplete="off">
+        <button type="button" class="pc-iconbtn" id="pc-mic" hidden aria-label="Ask by voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <input class="pc-input" id="pc-input" type="text" enterkeyhint="send" autocomplete="off" autocorrect="on" autocapitalize="sentences" maxlength="300" placeholder="Ask anything…" aria-label="Your question">
+        <button type="button" class="pc-iconbtn" id="pc-spk" hidden aria-label="Read answers out loud" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+        <button type="submit" class="pc-iconbtn pc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="pc-foot"><span>Demo: answers come from PerformCore's site info and Florida's tint rules.</span><a href="leads.html">Leads captured (demo)</a></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- PROOF STRIP: figures from performcoregroup.com (owner-confirmed film counter: 127,764 sq ft on 2026-11-24, +650/day) -->
+<section class="proof" aria-label="Proof">
+  <div class="wrap">
+    <div class="stat"><b><span class="num" id="film-sqft" data-start-sqft="127764" data-start-date="2026-11-24" data-sqft-per-day="650" style="display:inline;font:inherit;color:inherit;margin:0">127,764</span><em>+</em></b><span>sq ft of film applied</span></div>
+    <div class="stat"><b>3</b><span>divisions: auto, home, commercial</span></div>
+    <div class="stat"><b>2</b><span>counties: Collier &amp; Lee</span></div>
+    <div class="stat"><b>Free</b><span>exact written quote, every window listed</span></div>
+  </div>
+</section>
+
+<!-- BENEFIT COMPARISON: wording from performcoregroup.com "What window film helps with" -->
+<section class="sec" id="benefits" aria-labelledby="bH">
+  <div class="wrap">
+    <p class="kicker">What film does</p>
+    <h2 class="big" id="bH">Four problems. One film.</h2>
+    <div class="ben">
+      <article class="bcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <h3>Heat</h3><p>Rooms facing the afternoon sun stay cooler, and the AC runs less.</p>
+        <a href="#quote">Get a free quote &rarr;</a>
+      </article>
+      <article class="bcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
+        <h3>Glare</h3><p>Screens and TVs you can actually see at 4 p.m.</p>
+        <a href="#quote">Get a free quote &rarr;</a>
+      </article>
+      <article class="bcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/></svg>
+        <h3>UV and fading</h3><p>Floors, furniture and art hold their color longer.</p>
+        <a href="#quote">Get a free quote &rarr;</a>
+      </article>
+      <article class="bcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Privacy</h3><p>Daytime privacy films for street-facing glass and storefronts.</p>
+        <a href="#quote">Get a free quote &rarr;</a>
+      </article>
+    </div>
+    <p class="bnote">Not sure which film you need? We measure on site and put every film and square foot on your written quote.</p>
+    <div class="cta-strip">
+      <p class="cta-say">Want to know what it costs for your glass?</p>
+      <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="sec alt vid" id="video" aria-labelledby="vh">
+  <div class="wrap">
+    <div class="wrapv">
+      <p class="kicker">Meet your tint guy</p>
+      <h2 class="big" id="vh">Watch: 45 seconds and I'll prove I'm your tint guy</h2>
+      <div class="ph v" data-slot="video" data-alt="">
+        <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></div>
+        <b>VIDEO: 45 seconds, Sean to camera</b>
+        <span>Landscape 16:9 .mp4, under 50 MB. Slots below are for the two street-driving shots.</span>
+      </div>
+      <div class="strip">
+        <div class="ph" data-slot="street1" data-alt="Baby-blue Lamborghini driving down a palm-lined Florida road"><b>STREET SHOT 1: blue Lambo on the palm-lined road</b><span>Landscape, 1200 px wide or more</span></div>
+        <div class="ph" data-slot="street2" data-alt="Baby-blue Lamborghini rolling down a palm-lined road in Naples"><b>STREET SHOT 2: blue Lambo rolling by</b><span>Landscape, 1200 px wide or more</span></div>
+      </div>
+      <div class="cta-strip">
+        <p class="cta-say">Like what you see? Talk to Sean.</p>
+        <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
+        <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM > AGITATE > NEXT STEP -->
+<section class="sec" aria-labelledby="pasH">
+  <div class="wrap">
+    <p class="kicker">Why people call us</p>
+    <h2 class="big" id="pasH">Southwest Florida sun is brutal on your glass.</h2>
+    <ol class="pas">
+      <li><span class="tag">The problem</span><h3>Heat, glare, UV</h3><p>Your car is an oven. Afternoon sun cooks the rooms that face it.</p></li>
+      <li><span class="tag">What makes it worse</span><h3>Rushed tint costs you twice</h3><p>Dust, bubbles, gaps at the edges. Then you pay again to redo it.</p></li>
+      <li><span class="tag">Your next step</span><h3>Do it thorough, do it once</h3><p>We measure, quote in writing, prep the glass, trim every edge and walk it with you.</p></li>
+    </ol>
+    <div class="guarantee">
+      <h3>Guaranteed, or we redo it free.</h3>
+      <p>The most thorough window tint in Naples.</p>
+    </div>
+    <div class="cta-strip">
+      <p class="cta-say">Get it done right the first time.</p>
+      <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
+      <ul class="trust-line"><li>Free exact quote</li><li>Collier &amp; Lee counties</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- REAL WORK -->
+<section class="sec alt" aria-labelledby="wH">
+  <div class="wrap">
+    <p class="kicker">Real work</p>
+    <h2 class="big" id="wH">Real work on real cars in Naples.</h2>
+    <div class="work">
+      <div class="ph" data-slot="work1" data-alt="Close-up of a yellow heat gun shrinking window film onto a car door window"><b>WORK PHOTO 1: heat gun on the door window</b><span>Close-up, 4:3 landscape, 1200 px wide or more</span></div>
+      <div class="ph" data-slot="work2" data-alt="Finished baby-blue Lamborghini parked in the shop bay with tinted windows"><b>WORK PHOTO 2: the finished blue Lambo in the bay</b><span>4:3 landscape, 1200 px wide or more</span></div>
+    </div>
+    <div class="cta-strip">
+      <p class="cta-say">Want this finish on your car?</p>
+      <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" aria-labelledby="sH">
+  <div class="wrap">
+    <p class="kicker">What we tint</p>
+    <h2 class="big" id="sH">Cars, homes and businesses.</h2>
+    <div class="svc">
+      <a href="#quote" data-service="Automotive"><div><h3>Auto</h3><p>Full vehicle, front doors, windshield strips, old-tint removal. Priced up front by vehicle size.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a href="#quote" data-service="Residential"><div><h3>Home</h3><p>Homes and new construction. Measured on site, priced per square foot by the film you pick.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a href="#quote" data-service="Commercial"><div><h3>Commercial</h3><p>Offices, gyms and plazas. Less heat and glare, scheduled around your hours.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="cta-strip">
+      <p class="cta-say">Tap your type of job, or just call.</p>
+      <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
+      <ul class="trust-line"><li>Free exact quote</li><li>Collier &amp; Lee counties</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec alt" aria-labelledby="hwH">
+  <div class="wrap">
+    <p class="kicker">How a job runs</p>
+    <h2 class="big" id="hwH">No guessing on price.</h2>
+    <ol class="steps">
+      <li><b>Call or ask for a quote</b><span>We reply with next steps and a time to measure.</span></li>
+      <li><b>Site visit and measure</b><span>We look at the glass, the sun and what's bothering you.</span></li>
+      <li><b>Written quote</b><span>Every window, film and square foot, before we start.</span></li>
+      <li><b>Clean install and walkthrough</b><span>Glass prepped, edges trimmed. We check every pane with you.</span></li>
+    </ol>
+    <div class="cta-strip">
+      <p class="cta-say">Start with step one.</p>
+      <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS: SAMPLE ONLY -->
+<!-- SAMPLE REVIEWS BELOW ARE PLACEHOLDERS WRITTEN FOR LAYOUT. They are NOT real customers.
+     Replace each card with a real Google review (name, stars, text) before this page is shown to the public. -->
+<section class="sec" aria-labelledby="rH">
+  <div class="wrap">
+    <p class="kicker">What customers say</p>
+    <h2 class="big" id="rH">Neighbors who stopped sweating.</h2>
+    <div class="rev">
+      <div class="rcard"><span class="sample">Sample</span><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample review text. Showed up on time, explained every step and the edges came out clean. The car is so much cooler."</p><small>Sample name, Naples</small></div>
+      <div class="rcard"><span class="sample">Sample</span><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample review text. Our living room used to bake in the afternoon. The written quote showed every window up front."</p><small>Sample name, Bonita Springs</small></div>
+      <div class="rcard"><span class="sample">Sample</span><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample review text. Scheduled around our business hours and cleaned up after. Easy to deal with."</p><small>Sample name, Fort Myers</small></div>
+    </div>
+    <p class="sample-note">Sample reviews, replace with real Google reviews before launch.</p>
+    <div class="cta-strip">
+      <p class="cta-say">Ready for your free quote?</p>
+      <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE: short form -->
+<section class="sec alt" id="quote" aria-labelledby="qH">
+  <div class="wrap">
+    <div class="quote-grid">
+      <div>
+        <p class="kicker">Free exact quote</p>
+        <h2 class="big" id="qH">Get your free quote. We'll call you back.</h2>
+        <p class="lead">Name and phone is all we need. Prefer to talk now?</p>
+        <a class="btn btn-call" href="tel:+12392969853"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 296-9853</a>
+        <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+      </div>
+      <div>
+        <form class="qform" id="qform" novalidate>
+          <div><label for="q-name">Your name</label><input id="q-name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="Name"></div>
+          <div><label for="q-phone">Best phone number</label><input id="q-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(239) 555-0123"></div>
+          <div><label for="q-what">Vehicle or property (optional)</label><input id="q-what" type="text" maxlength="200" placeholder="Year, make and model, or the address"></div>
+          <div><label for="q-svc">Service</label>
+            <select id="q-svc"><option value="">Choose one</option><option>Automotive</option><option>Residential</option><option>Commercial</option><option>Not sure / a mix</option></select></div>
+          <p class="qerr" id="q-err" role="alert"></p>
+          <button class="btn btn-call" type="submit" id="q-btn">Get my free quote</button>
+          <p class="qnote">No email needed. Free exact quote, no obligation.</p>
+        </form>
+        <div class="qdone" id="qdone" hidden tabindex="-1">
+          <h3>Got it, thank you!</h3>
+          <p>The team will call you with your exact quote and a time to measure.</p>
+          <a class="btn btn-call" href="tel:+12392969853">Need us sooner? Call (239) 296-9853</a>
+        </div>
+        <p class="demo-note">Sandbox: this form only saves to the demo leads list. Nothing is emailed or sent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:#fff;font-family:var(--font-heading)">PerformCore</strong><br>
+    Window tint and film. Naples, Florida. Serving Collier and Lee County.<br>
+    <a href="tel:+12392969853">(239) 296-9853</a> &middot; <a href="mailto:hello@performcoregroup.com">hello@performcoregroup.com</a><br>
+    <span style="font-size:12px">Sandbox draft for review. Not the live performcoregroup.com site.</span>
+  </div>
+</footer>
+
+<!-- 2. STICKY TAP-TO-CALL (phones) -->
+<nav class="sticky" aria-label="Call or get a quote">
+  <a class="btn btn-call" href="tel:+12392969853"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Tap to call</a>
+  <a class="btn btn-quote" href="#quote">Free quote</a>
+</nav>
+
+
+<script src="bot.js"></script>
+<script src="concierge.js"></script>
+<script>
+/* Photo/video slot swapper: fills a placeholder when window.PC_PHOTOS has a path for it. */
+(function () {
+  var P = window.PC_PHOTOS || {};
+  document.querySelectorAll("[data-slot]").forEach(function (slot) {
+    var key = slot.getAttribute("data-slot"), src = P[key];
+    if (!src) return;
+    var el;
+    if (key === "video") {
+      el = document.createElement("video");
+      el.controls = true; el.setAttribute("playsinline", ""); el.preload = "metadata"; el.src = src;
+      if (P.videoPoster) el.poster = P.videoPoster;
+    } else {
+      el = document.createElement("img"); el.src = src; el.alt = slot.getAttribute("data-alt") || ""; el.loading = key === "hero" ? "eager" : "lazy";
+    }
+    el.className = "real"; slot.appendChild(el); slot.classList.add("has-img");
+  });
+
+  // Quote buttons on service cards pre-select the service
+  document.querySelectorAll("[data-service]").forEach(function (a) {
+    a.addEventListener("click", function () { document.getElementById("q-svc").value = a.getAttribute("data-service"); });
+  });
+
+  // Quote form -> demo leads store only
+  var f = document.getElementById("qform"), err = document.getElementById("q-err"), done = document.getElementById("qdone");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); err.textContent = "";
+    var name = document.getElementById("q-name").value.trim(), phone = document.getElementById("q-phone").value.trim();
+    var digits = phone.replace(/\D/g, ""); if (digits.length === 11 && digits[0] === "1") digits = digits.slice(1);
+    if (!name) { err.textContent = "Please add your name."; document.getElementById("q-name").focus(); return; }
+    if (digits.length !== 10) { err.textContent = "Please add a 10-digit phone number."; document.getElementById("q-phone").focus(); return; }
+    var btn = document.getElementById("q-btn"); btn.disabled = true; btn.textContent = "Sending…";
+    var pretty = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
+    fetch("api/quote-demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      name: name, phone: pretty, service: document.getElementById("q-svc").value || "Not specified",
+      property: document.getElementById("q-what").value.trim(), details: "Landing page quote form (demo)" }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw 0; f.hidden = true; done.hidden = false; done.focus(); })
+      .catch(function () { err.textContent = "Couldn't save that just now. Please call (239) 296-9853."; btn.disabled = false; btn.textContent = "Get my free quote"; });
+  });
+})();
+</script>
+<script>
+/* Same film counter as performcoregroup.com: START_SQFT + days since START_DATE x SQFT_PER_DAY. */
+(function(){var el=document.getElementById("film-sqft");if(!el)return;
+ var start=+el.getAttribute("data-start-sqft"),per=+el.getAttribute("data-sqft-per-day"),d=Date.parse(el.getAttribute("data-start-date")+"T00:00:00Z");
+ function tick(){var days=Math.max(0,(Date.now()-d)/864e5);var v=Math.floor(start+days*per);if(!isNaN(v))el.textContent=v.toLocaleString("en-US");}
+ tick();setInterval(tick,60000);})();
+</script>
+</body>
+</html>
