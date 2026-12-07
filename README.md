@@ -90,3 +90,12 @@ node test/bot.test.js
 ## Upgrading to a real AI model later
 Replace `bot.handle()` with a call to an LLM using the knowledge base in `bot.js` (`KB`, the law rules) as the system
 prompt, keeping the rule "never quote a price that is not on the site; offer a quote callback instead".
+
+## V2 restyle (2026-12-07)
+Dark premium / exotic-car look built from PerformCore's real brand (performcoregroup.com): charcoal #1E1E1E, graphite, mist, green #4CAF50,
+Montserrat headings + Manrope body, and the square logo mark with the green bar. Cut-corner ("angled") buttons, cards and chat panel.
+New structure: full-bleed hero photo slot behind the copy, chat docked right under the hero, proof strip (the site's film-sq-ft counter),
+2x2 benefit grid (heat, glare, UV, privacy) each ending in a free-quote link, video, numbered problem > agitate > next-step rail,
+real-work gallery, service rows, steps, sample reviews, short quote form. Every section ends in the same call + free-quote strip.
+Mobile first screen: guarantee headline, one-line proof, big call button, free-quote button, and the "Need a quick answer?" chat.
+Previous version kept at source/landing-v1-before-restyle.html.
