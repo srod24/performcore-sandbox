@@ -99,3 +99,14 @@ New structure: full-bleed hero photo slot behind the copy, chat docked right und
 real-work gallery, service rows, steps, sample reviews, short quote form. Every section ends in the same call + free-quote strip.
 Mobile first screen: guarantee headline, one-line proof, big call button, free-quote button, and the "Need a quick answer?" chat.
 Previous version kept at source/landing-v1-before-restyle.html.
+
+## V3 real media (2026-12-07)
+Frames pulled with ffmpeg from Sean's DJI clips (720p) in /workspace/performcore-media/PerformCore-Lambo-export/.
+- Hero: Sean working on the blue Lamborghini, clip 0061 at 0.75s -> photos/hero-lambo-squeegee.jpg (1600x900, 192 KB)
+- Street 1: clip 0122 -> photos/street-1.jpg; Street 2: clip 0116 -> photos/street-2.jpg (800x500)
+- Work 1: heat gun, clip 0065 -> photos/work-heatgun.jpg; Work 2: car in the shop bay, clip 0059 -> photos/work-finished-lambo.jpg (800x600)
+- Video: 32.5 s muted loop montage (0059 shop, 0061 Sean at work, 0065 heat gun, 0115 + 0122 street) -> media/watch-work.mp4 (2.9 MB) + media/watch-work.webm (2.6 MB),
+  poster photos/watch-work-poster.jpg. Lazy-loaded: nothing downloads until the clip is near the screen; muted autoplay, loops, pauses when scrolled away.
+- ScreenRecording clip: skipped. It is a phone screen recording of the DJI camera app (app controls, settings and timeline on screen), low resolution, not clean footage.
+The video-slot heading now reads "Watch the work: 32 seconds on the blue Lamborghini" (it was "45 seconds", but the footage only supports 32 s).
+Mobile hero changed to a visible photo band on top with the copy below it (before, the photo sat behind a dark overlay).
