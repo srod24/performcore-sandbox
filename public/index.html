@@ -26,6 +26,9 @@ window.PC_PHOTOS = {
   video:       "media/watch-work.mp4",              // 32-second muted loop: shop, Sean at work, heat gun, street driving
   videoWebm:   "media/watch-work.webm",             // same clip, WebM (smaller download for browsers that support it)
   videoPoster: "photos/watch-work-poster.jpg",      // cover image shown before the clip loads
+  ferryVideo:       "media/ferry-work.mp4",         // 20-second muted portrait loop: Sean tinting the Key West Express ferry (C5394, C5404, C5471, C5503)
+  ferryVideoWebm:   "media/ferry-work.webm",        // same clip, WebM
+  ferryVideoPoster: "photos/ferry-work-poster.jpg", // cover image shown before the ferry clip loads
   lamboHero:   "photos/hero-lambo-squeegee.jpg",     // previous hero: Sean squeegeeing film on the baby-blue Lamborghini (DJI 0061), now in the gallery
   street1:     "photos/street-1.jpg",               // blue Lambo driving, palm-lined road, shot 1 (DJI 0122)
   street2:     "photos/street-2.jpg",               // blue Lambo driving, palm-lined road, shot 2 (DJI 0116)
@@ -155,6 +158,11 @@ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(1
 .pas p{margin:0;color:var(--stone);font-size:15.5px}
 .guarantee{background:var(--green);color:#06170a;padding:18px 18px;margin-top:6px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .guarantee h3{font-size:1.2rem;line-height:1.15;text-transform:uppercase;margin-bottom:4px}.guarantee p{margin:0;font-weight:600}
+
+/* Ferry clip: portrait phone footage (9:16), centered, shown between the gallery and the services */
+.ferry-vid .ph.fv{aspect-ratio:9/16;width:min(100%,340px);margin:14px auto 0}
+.ferry-vid h3{font-size:clamp(1.35rem,6vw,1.9rem);line-height:1.08;letter-spacing:-.4px;font-weight:800;text-transform:uppercase}
+.ferry-vid .cta-strip{margin-top:16px}
 
 /* Real work gallery */
 .work{display:grid;gap:10px;grid-template-columns:1fr}
@@ -429,6 +437,20 @@ footer a{color:#e3e8e4}
   </div>
 </section>
 
+<!-- FERRY CLIP -->
+<section class="sec ferry-vid" id="ferry" aria-labelledby="fh">
+  <div class="wrap">
+    <p class="kicker">Watch the work</p>
+    <h3 class="big" id="fh">Tinting the Key West Express ferry</h3>
+    <div class="ph fv" data-slot="ferryVideo" data-alt=""></div>
+    <div class="cta-strip">
+      <p class="cta-say">Want this on your boat? Talk to Sean.</p>
+      <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote" data-service="Marine">Get my free quote</a></div>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+    </div>
+  </div>
+</section>
+
 <!-- SERVICES -->
 <section class="sec" aria-labelledby="sH">
   <div class="wrap">
@@ -548,18 +570,20 @@ footer a{color:#e3e8e4}
     var key = slot.getAttribute("data-slot"), src = P[key];
     if (!src) return;
     var el;
-    if (key === "video") {
+    var isFerry = key === "ferryVideo";
+    if (key === "video" || isFerry) {
+      var webmSrc = isFerry ? P.ferryVideoWebm : P.videoWebm, posterSrc = isFerry ? P.ferryVideoPoster : P.videoPoster;
       el = document.createElement("video");
       el.muted = true; el.defaultMuted = true; el.loop = true; el.controls = true;
       el.setAttribute("muted", ""); el.setAttribute("playsinline", ""); el.setAttribute("webkit-playsinline", "");
-      el.setAttribute("preload", "none"); el.setAttribute("aria-label", "Muted looping clip of the blue Lamborghini tint job");
-      if (P.videoWebm) { var w = document.createElement("source"); w.src = P.videoWebm; w.type = "video/webm"; el.appendChild(w); }
+      el.setAttribute("preload", "none"); el.setAttribute("aria-label", isFerry ? "Muted looping clip of Sean tinting the Key West Express ferry" : "Muted looping clip of the blue Lamborghini tint job");
+      if (webmSrc) { var w = document.createElement("source"); w.src = webmSrc; w.type = "video/webm"; el.appendChild(w); }
       var m = document.createElement("source"); m.src = src; m.type = "video/mp4"; el.appendChild(m);
       // Lazy: only start downloading/playing when the clip is near the screen; pause when it scrolls away.
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (en) {
-          if (en[0].isIntersecting) { if (el.preload === "none") { if (P.videoPoster) el.poster = P.videoPoster; el.preload = "auto"; el.load(); } if (!reduce) { var p = el.play(); if (p && p.catch) p.catch(function () {}); } }
+          if (en[0].isIntersecting) { if (el.preload === "none") { if (posterSrc) el.poster = posterSrc; el.preload = "auto"; el.load(); } if (!reduce) { var p = el.play(); if (p && p.catch) p.catch(function () {}); } }
           else if (!el.paused) el.pause();
         }, { rootMargin: "200px 0px", threshold: 0.25 }).observe(slot);
       }
