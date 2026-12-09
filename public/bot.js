@@ -303,6 +303,66 @@
       if (/\bfront doors?\b/.test(t)) ctx.job = "front doors";
       else if (asksWindshield(t)) ctx.job = (/\b(strip|eyebrow|visor)\b/.test(t) && !/\b(full|whole|entire)\b/.test(t)) ? "windshield strip" : "full windshield";
       else if (/\b(whole car|full vehicle|all (the )?windows)\b/.test(t)) ctx.job = "full vehicle";
+      var y = extractYmm(raw);
+      if (y) { ctx.ymm = y; ctx.vehicle = y; }
+      var known = explicitExisting(t);
+      if (known) ctx.existingTint = known;
+    }
+
+    function extractYmm(raw) {
+      var m = String(raw || "").match(/\b((?:19|20)\d{2})\s+([A-Za-z][\w.'-]*(?:\s+[A-Za-z][\w.'-]*){0,4})/);
+      if (!m) return null;
+      var rest = m[2].replace(/\b(it|and|with|that|has|had|old|the|tint|tinted|windshield|please|but)\b.*$/i, "").replace(/[.!?,]+$/, "").trim();
+      if (!rest || rest.length < 2) return null;
+      return (m[1] + " " + rest).slice(0, 80);
+    }
+    function explicitExisting(t) {
+      if (/\b(no tint|isn't tinted|isnt tinted|not tinted|never been tinted|no existing|bare glass|doesn't have tint|doesnt have tint)\b/.test(t)) return "no";
+      if (/\b(old tint|already tinted|has tint|have tint|existing tint|currently tinted|it's tinted|its tinted|has old)\b/.test(t)) return "yes";
+      return null;
+    }
+    function inPersonShade(t) {
+      return /\b(not sure|unsure|don'?t know|look at shades|shades there|in person|when i (get there|arrive|come in))\b/.test(t);
+    }
+    function nextMissing() {
+      if (!ctx.ymm) return { step: "ymm", text: "What's the year, make, and model?" };
+      if (ctx.existingTint == null) return { step: "existing", text: "Any tint on it already?" };
+      if (!ctx.shade) return { step: "shade", text: "How dark do you want it, or would you rather look at shades when you get here?" };
+      ctx.ask = "done";
+      return null;
+    }
+    function withNext(parts) {
+      if (ctx.existingTint === "yes" && parts.join(" ").indexOf("come off first") < 0) parts.push("Old tint has to come off first. That'll be on the quote.");
+      var n = nextMissing();
+      if (n) { ctx.ask = n.step; parts.push(n.text); }
+      return bubbles(parts, []);
+    }
+    function answerIntake(raw, t) {
+      if (ctx.ask === "ymm") {
+        var y = extractYmm(raw);
+        if (!y) return bubbles(["I need the year, make, and model. Like a 2022 Toyota Tundra."], []);
+        ctx.ymm = y;
+        ctx.vehicle = y;
+      } else if (ctx.ask === "existing") {
+        if (/^(no|nope|nah|none)\b/.test(t.trim()) || explicitExisting(t) === "no") ctx.existingTint = "no";
+        else ctx.existingTint = "yes";
+      } else if (ctx.ask === "shade") {
+        ctx.shade = inPersonShade(t) ? "Not sure, look at shades in person" : String(raw).replace(/\s+/g, " ").trim().slice(0, 80);
+      }
+      var parts = [];
+      if (ctx.ask === "existing" && ctx.existingTint === "yes") parts.push("Old tint has to come off first. That'll be on the quote.");
+      var n = nextMissing();
+      if (n) { ctx.ask = n.step; parts.push(n.text); }
+      else { ctx.ask = "done"; parts.push("Perfect. Use the free quote form and I'll follow up."); }
+      return bubbles(parts, []);
+    }
+    function intakeSnapshot() {
+      var bits = [];
+      if (ctx.ymm || ctx.vehicle) bits.push("Vehicle: " + (ctx.ymm || ctx.vehicle));
+      if (ctx.existingTint === "yes") bits.push("Existing tint: yes. Old tint comes off first, on the quote.");
+      else if (ctx.existingTint === "no") bits.push("Existing tint: no.");
+      if (ctx.shade) bits.push("Shade: " + ctx.shade);
+      return { vehicle: ctx.ymm || ctx.vehicle || "", existingTint: ctx.existingTint || "", shade: ctx.shade || "", details: bits.join(" ") };
     }
 
     function windshieldReply(t) {
@@ -315,8 +375,8 @@
       touch("windshield");
       ctx.svc = "auto";
       ctx.job = ctx.job || "full windshield";
-      var copy = windshieldCopy(t + " " + norm(ctx.vehicle || ""), ctx.vehicle || "");
-      return bubbles(copy.split("\n\n"), []);
+      var copy = windshieldCopy(t + " " + norm(ctx.vehicle || ""), ctx.ymm || ctx.vehicle || "");
+      return withNext(copy.split("\n\n"));
     }
 
     function leadResult(lead) {
@@ -365,6 +425,12 @@
       var sc = scores(t);
       var top = sc[0];
       var res = null;
+
+      var sideQuestion = top && (top.id === "whoareyou" || (top.id === "law" && ctx.ask !== "shade" && /\b(legal|illegal|ticket)\b/.test(t)));
+      if (ctx.ask && ctx.ask !== "done" && !asksWindshield(t) && !sideQuestion) {
+        var taken = answerIntake(text, t);
+        if (taken) return taken;
+      }
 
       // Windshield questions get a price and the quote form. Florida tint rules stay out.
       if (asksWindshield(t)) return windshieldReply(t);
@@ -488,12 +554,13 @@
     function priceAnswer() {
       touch("pricing");
       if (ctx.svc === "auto") {
-        if (ctx.vehicle) {
-          var bit = ctx.job ? ctx.job + " on the " + ctx.vehicle : "the " + ctx.vehicle;
-          return bubbles([bit.charAt(0).toUpperCase() + bit.slice(1) + ". We price cars up front by vehicle size, so I don't have a flat number for that.", WS_UNLISTED], []);
+        if (ctx.ymm || ctx.vehicle) {
+          var label = ctx.ymm || ctx.vehicle;
+          var bit = ctx.job ? ctx.job + " on the " + label : "the " + label;
+          return withNext([bit.charAt(0).toUpperCase() + bit.slice(1) + ". We price that up front by vehicle size, so I don't have a flat number.", WS_UNLISTED]);
         }
-        ctx.awaiting = "vehicle";
-        return bubbles(["We price cars up front by vehicle size, so it depends what you drive.", "What are you driving (year, make, model)?", WS_UNLISTED], []);
+        ctx.ask = "ymm";
+        return bubbles(["We price cars up front by vehicle size, so it depends what you drive.", "What's the year, make, and model?"], []);
       }
       if (ctx.svc === "res") {
         return offerLead("For homes and new construction, film is **priced per square foot by the film you pick**, after we measure on site. You see every window, film and square foot on a written quote before we start.\nI can't give a per-foot number without knowing the glass and film. " + WS_UNLISTED, ["Yes, get my quote"]);
@@ -517,7 +584,11 @@
     }
 
     return {
-      handle: function (x) { return handle(x); },
+      handle: function (x) {
+        var r = handle(x);
+        if (r) r.intake = intakeSnapshot();
+        return r;
+      },
       greeting: function () { return bubbles(greetParts(), []); },
       state: ctx
     };

@@ -95,9 +95,23 @@
     try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(plain(text)); u.lang = "en-US"; u.rate = 1.02; window.speechSynthesis.speak(u); } catch (e) {}
   }
 
+  function applyIntake(info) {
+    if (!info) return;
+    window.PC_INTAKE = info;
+    var what = document.getElementById("q-what");
+    if (what && info.vehicle) what.value = info.vehicle;
+    var svc = document.getElementById("q-svc");
+    if (svc && info.vehicle && !svc.value) svc.value = "Automotive";
+    var ex = document.getElementById("q-existing");
+    var sh = document.getElementById("q-shade");
+    if (ex) ex.value = info.existingTint || "";
+    if (sh) sh.value = info.shade || "";
+  }
   function saveLead(lead) {
+    var info = window.PC_INTAKE || {};
     var body = {
       name: lead.name, phone: lead.phone, service: lead.interest, topics: lead.topics,
+      property: info.vehicle || "", details: info.details || "",
       source: person + " chat", transcript: transcript.slice(-14).join("\n"),
       page: location.href.slice(0, 300)
     };
@@ -114,7 +128,9 @@
     addMsg("user", text);
     input.value = "";
     setChips([]);
-    showReplies(bot.handle(text));
+    var reply = bot.handle(text);
+    applyIntake(reply.intake);
+    showReplies(reply);
   }
 
   function showReplies(r) {

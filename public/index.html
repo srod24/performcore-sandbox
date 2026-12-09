@@ -559,6 +559,8 @@ footer a{color:#e3e8e4}
           <div><label for="q-svc">Service</label>
             <select id="q-svc"><option value="">Choose one</option><option>Automotive</option><option>Residential</option><option>Commercial</option><option>Marine</option><option>Not sure / a mix</option></select></div>
           <div class="hp" aria-hidden="true"><label for="q-website">Website</label><input id="q-website" type="text" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" id="q-existing" value="">
+          <input type="hidden" id="q-shade" value="">
           <p class="qerr" id="q-err" role="alert"></p>
           <button class="btn btn-call" type="submit" id="q-btn">Get my free quote</button>
           <p class="qnote">No email needed. Free exact quote, no obligation.</p>
@@ -645,9 +647,17 @@ footer a{color:#e3e8e4}
     if (digits.length !== 10) { err.textContent = "Please add a 10-digit phone number."; document.getElementById("q-phone").focus(); return; }
     var btn = document.getElementById("q-btn"); btn.disabled = true; btn.textContent = "Sending…";
     var pretty = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
+    var intake = window.PC_INTAKE || {};
+    var notes = [];
+    var existing = document.getElementById("q-existing").value || intake.existingTint || "";
+    var shade = document.getElementById("q-shade").value || intake.shade || "";
+    if (existing === "yes") notes.push("Existing tint: yes. Old tint comes off first, on the quote.");
+    else if (existing === "no") notes.push("Existing tint: no.");
+    if (shade) notes.push("Shade: " + shade);
     window.PCLead.submit({
       name: name, phone: pretty, service: document.getElementById("q-svc").value || "Not sure",
-      property: document.getElementById("q-what").value.trim(), source: "Website quote form",
+      property: document.getElementById("q-what").value.trim() || intake.vehicle || "",
+      details: notes.join(" "), source: "Website quote form",
       page: location.href.slice(0, 300), website: document.getElementById("q-website").value
     }).then(function (j) {
       f.hidden = true; done.hidden = false;

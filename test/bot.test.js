@@ -1,5 +1,5 @@
 const B = require("../public/bot.js");
-function run(msgs) { const b = B.create(); const out = []; for (const m of msgs) { const r = b.handle(m); out.push([m, r.text, r.quick, r.lead]); } return out; }
+function run(msgs) { const b = B.create(); const out = []; for (const m of msgs) { const r = b.handle(m); out.push([m, r.text, r.quick, r.lead, r.intake]); } return out; }
 let fails = 0;
 function expect(name, msgs, checks) {
   const o = run(msgs); const last = o[o.length - 1];
@@ -8,8 +8,8 @@ function expect(name, msgs, checks) {
   if (process.env.V) { console.log("\n### " + name); o.forEach(x => console.log("> " + x[0] + "\n" + x[1] + (x[3] ? "\n[LEAD " + JSON.stringify(x[3]) + "]" : ""))); }
 }
 // 5 demo questions
-expect("Q1 car price", [B.SUGGESTED_QUESTIONS[0]], (l) => [["no $ amount", !/\$\s?\d/.test(l[1])], ["vehicle size", /vehicle size/.test(l[1])], ["asks vehicle", /year, make, model/.test(l[1])]]);
-expect("Q1 flow", [B.SUGGESTED_QUESTIONS[0], "2022 Tesla Model Y", "Front doors", "Yes, get my quote", "Mike", "239-555-0123"], (l) => [["lead", !!l[3]], ["name", l[3] && l[3].name === "Mike"], ["phone", l[3] && l[3].phone === "(239) 555-0123"], ["interest", l[3] && /Tesla/.test(l[3].interest) && /front doors/.test(l[3].interest)]]);
+expect("Q1 car price", [B.SUGGESTED_QUESTIONS[0]], (l) => [["no $ amount", !/\$\s?\d/.test(l[1])], ["vehicle size", /vehicle size/.test(l[1])], ["asks vehicle", /year, make/.test(l[1])]]);
+expect("Q1 flow", [B.SUGGESTED_QUESTIONS[0], "2022 Tesla Model Y", "no", "Not sure, I'll look at shades there", "get my quote", "Mike", "239-555-0123"], (l) => [["lead", !!l[3]], ["name", l[3] && l[3].name === "Mike"], ["phone", l[3] && l[3].phone === "(239) 555-0123"], ["tesla", l[3] && /Tesla/.test(l[3].interest)], ["ymm", l[4] && l[4].vehicle === "2022 Tesla Model Y"], ["no tint", l[4] && l[4].existingTint === "no"], ["shade", l[4] && /shades/.test(l[4].shade)]]);
 expect("Q2 law", [B.SUGGESTED_QUESTIONS[1]], (l) => [["28", /28%/.test(l[1])], ["15", /15%/.test(l[1])], ["6%", /6%/.test(l[1])], ["no windshield", !/windshield|AS-1/i.test(l[1])]]);
 expect("Q3 cool house", [B.SUGGESTED_QUESTIONS[2]], (l) => [["AC", /AC runs less/.test(l[1])], ["no pct", !/\d+%/.test(l[1])]]);
 expect("Q4 office", [B.SUGGESTED_QUESTIONS[3]], (l) => [["commercial", /offices, gyms and plazas/i.test(l[1])], ["bus hours", /business hours/i.test(l[1])]]);
@@ -47,6 +47,19 @@ expect("never email", ["get my quote", "Tom", "2395550000"], (l) => [["no email 
 expect("unknown", ["do you tint boats or aircraft carriers purple?"], (l) => [["no crash", typeof l[1] === "string"]]);
 expect("gibberish", ["asdfghjkl"], (l) => [["fallback", /won't guess/.test(l[1])]]);
 expect("remembers sedan", ["I've got a sedan", "how much for the windshield?"], (l) => [["150", /\$150\b/.test(l[1])], ["uses sedan", /sedan/i.test(l[1])], ["no law", noLaw(l[1])], ["no reask", !/what are you driving/i.test(l[1])]]);
+expect("intake sedan old tint", ["I have a sedan", "the windshield", "2018 Honda Accord", "yes it has old tint", "Not sure, I'll look at shades there"], (l, o) => {
+  const price = o[1][1], old = o[3][1], done = o[4][1], info = l[4];
+  return [
+    ["price", /\$150\b/.test(price) && noLaw(price)],
+    ["asks ymm", /year, make, and model/.test(price)],
+    ["removal", /come off first/.test(old) && /quote/.test(old) && !/\$\s?\d/.test(old)],
+    ["moves on", /free quote form/.test(done)],
+    ["vehicle", info && info.vehicle === "2018 Honda Accord"],
+    ["existing", info && info.existingTint === "yes"],
+    ["shade", info && /shades in person/.test(info.shade)],
+    ["details", info && /Existing tint: yes/.test(info.details) && /Shade:/.test(info.details)]
+  ];
+});
 expect("removal", ["I need old tint removed"], (l) => [["removal", /old-tint removal/.test(l[1])]]);
 expect("are you a bot", ["are you a bot?"], (l) => [["honest", /virtual assistant/.test(l[1])], ["sean", /Sean/.test(l[1])], ["form", /free quote form/.test(l[1])], ["not human", !/I'?m (a )?(real )?(human|person)|I am human|yes,? I'?m real/i.test(l[1])]]);
 expect("are you real", ["are you a real person?"], (l) => [["honest", /virtual assistant/.test(l[1])], ["not human", !/I'?m (a )?human|I'?m a real person/i.test(l[1])]]);
