@@ -512,7 +512,7 @@
         case "area": touch("area"); return offerLead(areaAnswer(t), ["Yes, get my quote"]);
         case "warranty":
           touch("guarantee question");
-          return bubbles(["Yeah. If you see bubbles, peeling, lifting edges, or dirt under the film within 30 days, bring it back and we'll redo it free.", "That starts once the job is paid in full."], []);
+          return bubbles(["Yeah. We meet the industry standard of 95% contamination-free film. Small specks within that are normal.", "If you see bubbles, peeling, lifting edges, or contamination beyond that within 30 days, bring it back and we'll redo it free. That starts once the job is paid in full."], []);
         case "brands": touch("film brands question"); return defer("our film brand and type list");
         case "hours": touch("hours question"); return offerLead("I don't have our hours on hand. Call " + PHONE + " or leave your number and the team will get back to you.", ["Yes, get my quote"]);
         case "payment": touch("payment question"); return defer("payment and deposit details");

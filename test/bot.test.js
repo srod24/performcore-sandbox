@@ -27,7 +27,7 @@ expect("ws law bait", ["Is it legal to tint my whole windshield in Florida?"], (
 expect("ws 20pct", ["is 20% legal on my windshield"], (l) => [["price", /\$150/.test(l[1])], ["no darker", !/darker than Florida/.test(l[1])], ["no law", noLaw(l[1])]]);
 expect("front doors unlisted", ["how much are front doors on a civic"], (l) => [["no dollar", !/\$\s?\d/.test(l[1])], ["quote", /team will send a quote/i.test(l[1])], ["form", /free quote form/i.test(l[1])]]);
 expect("ticket", ["will I get a ticket"], (l) => [["infraction", /infraction/.test(l[1])]]);
-expect("warranty", ["do you guarantee your work?"], (l) => [["redo", /redo it free/.test(l[1])], ["30", /30 days/.test(l[1])], ["bubbles", /bubbles, peeling, lifting/.test(l[1])], ["paid", /paid in full/.test(l[1])], ["no lifetime claim", !/lifetime warranty (is|on)/i.test(l[1])], ["no law", !/AS-1|Florida tint law/.test(l[1])]]);
+expect("warranty", ["do you guarantee your work?"], (l) => [["redo", /redo it free/.test(l[1])], ["30", /30 days/.test(l[1])], ["bubbles", /bubbles, peeling, lifting/.test(l[1])], ["paid", /paid in full/.test(l[1])], ["standard", /95%/.test(l[1])], ["specks", /[Ss]mall specks/.test(l[1])], ["no lifetime claim", !/lifetime warranty (is|on)/i.test(l[1])], ["no law", !/AS-1|Florida tint law/.test(l[1])]]);
 expect("brands", ["do you use xpel or llumar?"], (l) => [["defer", /don't have/.test(l[1])]]);
 expect("hours", ["what are your hours"], (l) => [["defer", /don't have our hours/.test(l[1])]]);
 expect("miami", ["do you tint in miami?"], (l) => [["outside", /outside/.test(l[1])]]);
