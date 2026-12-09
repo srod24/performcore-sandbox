@@ -228,7 +228,7 @@
   function personaName() {
     var n = pageConfig().PC_CHAT && pageConfig().PC_CHAT.name;
     n = n && String(n).trim();
-    return n || "Alex";
+    return n || "Sean";
   }
   function greetParts() {
     return ["Hey! I'm " + personaName() + ".", "What are you looking to get tinted?"];

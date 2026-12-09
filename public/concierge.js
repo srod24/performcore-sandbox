@@ -12,7 +12,7 @@
   if (!log || !window.PCBot) return;
 
   var chatCfg = window.PC_CHAT || {};
-  var person = String(chatCfg.name || "Alex").trim() || "Alex";
+  var person = String(chatCfg.name || "Sean").trim() || "Sean";
   var personLabel = person + " from PerformCore";
   function paintName(id) { var el = document.getElementById(id); if (el) el.textContent = id === "pc-sub" ? "Need a quick answer? Ask me about a job." : personLabel; }
   paintName("pc-launch-name");
@@ -39,11 +39,37 @@
   function plain(s) { return String(s).replace(/\*\*/g, "").replace(/•/g, "").replace(/\n+/g, ". ").replace(/\s+/g, " ").replace(/\bVLT\b/g, "V L T").replace(/AS-1/g, "A S 1"); }
   function scrollLog() { log.scrollTop = log.scrollHeight; }
 
+  function face(small) {
+    var pic = document.createElement("picture");
+    pic.className = "pc-face" + (small ? " pc-face-msg" : "");
+    var source = document.createElement("source");
+    source.type = "image/webp";
+    source.srcset = "photos/sean-avatar-96.webp 1x, photos/sean-avatar-256.webp 2x";
+    var img = document.createElement("img");
+    img.className = "pc-ava";
+    img.alt = "";
+    img.width = small ? 32 : 46;
+    img.height = small ? 32 : 46;
+    img.src = "photos/sean-avatar-96.jpg";
+    img.srcset = "photos/sean-avatar-96.jpg 1x, photos/sean-avatar-256.jpg 2x";
+    pic.appendChild(source);
+    pic.appendChild(img);
+    return pic;
+  }
   function addMsg(who, text) {
     var d = document.createElement("div");
     d.className = "pc-msg " + (who === "user" ? "pc-user" : "pc-bot");
-    if (who === "user") d.textContent = text; else d.innerHTML = render(text);
-    log.appendChild(d);
+    if (who === "user") {
+      d.textContent = text;
+      log.appendChild(d);
+    } else {
+      d.innerHTML = render(text);
+      var row = document.createElement("div");
+      row.className = "pc-bubble-row";
+      row.appendChild(face(true));
+      row.appendChild(d);
+      log.appendChild(row);
+    }
     if (who !== "user" && d.offsetHeight > log.clientHeight - 24) {
       log.scrollTop += d.getBoundingClientRect().top - log.getBoundingClientRect().top - 8; // long answer: show its start
     } else scrollLog();
@@ -98,11 +124,15 @@
       var typing = document.createElement("div");
       typing.className = "pc-msg pc-bot";
       typing.innerHTML = '<span class="pc-typing" aria-hidden="true"><b></b><b></b><b></b></span>';
-      log.appendChild(typing); scrollLog();
+      var row = document.createElement("div");
+      row.className = "pc-bubble-row";
+      row.appendChild(face(true));
+      row.appendChild(typing);
+      log.appendChild(row); scrollLog();
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var wait = reduce ? 20 : Math.min(850, 380 + Math.min(String(parts[i] || "").length, 90) * 4);
       setTimeout(function () {
-        typing.remove();
+        row.remove();
         addMsg("bot", parts[i]);
         speak(parts[i]);
         i++;

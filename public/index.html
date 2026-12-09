@@ -51,7 +51,7 @@ window.PC_PHOTOS = {
    Leave the fine print blank and reviews empty until the real copy exists.
    The headline "Guaranteed, or we redo it free." stays either way. */
 /* The only place to rename the chat. Visitors see "{name} from PerformCore". */
-window.PC_CHAT = { name: "Alex" };
+window.PC_CHAT = { name: "Sean" };
 window.PC_CONTENT = {
   guaranteeFinePrint: "",
   reviews: [
@@ -136,7 +136,8 @@ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(1
 .pc-launch-text{display:flex;flex-direction:column;gap:3px}
 .pc-launch-text strong{font:800 16px/1.2 var(--font-heading);color:#fff}
 .pc-launch-text span{font:600 14px/1.3 var(--font-body);color:var(--stone)}
-.pc-ava{flex:none;width:46px;height:46px;display:block}
+.pc-face{flex:none;width:46px;height:46px;display:block}
+.pc-ava{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 22%;display:block;background:#111}
 .pc-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
 .pc-head .pc-sub{margin:2px 0 0}
 .pc-close{margin-left:auto;width:40px;height:40px;border:0;background:transparent;color:#fff;font:700 26px/1 var(--font-body);cursor:pointer}
@@ -283,7 +284,7 @@ footer a{color:#e3e8e4}
   .pc-card{padding:16px 14px 12px}
   .pc-title{font-size:1.55rem;margin:6px 0 4px}
   .pc-sub{font-size:13.5px;margin-bottom:8px}
-  .pc-log{min-height:56px;max-height:110px}
+  .pc-log{min-height:120px;max-height:min(46dvh,320px)}
   .pc-chips{margin:8px 0 2px;gap:6px}
   .pc-chip{padding:8px 12px;min-height:40px;font-size:13.5px}
   .pc-form{margin-top:8px}
@@ -326,19 +327,19 @@ footer a{color:#e3e8e4}
 <section class="chatband" id="ask" aria-label="Need a quick answer?">
   <div class="pc-helper" id="pc-helper">
     <button type="button" class="pc-launch" id="pc-launch" aria-expanded="false" aria-controls="pc-card">
-      <svg class="pc-ava" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#4CAF50"/><circle cx="17" cy="20" r="2.3" fill="#06170a"/><circle cx="31" cy="20" r="2.3" fill="#06170a"/><path d="M16 29c2.2 3 5 4.4 8 4.4s5.8-1.4 8-4.4" fill="none" stroke="#06170a" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <span class="pc-launch-text"><strong id="pc-launch-name">Alex from PerformCore</strong><span>Need a quick answer?</span></span>
+      <picture class="pc-face"><source type="image/webp" srcset="photos/sean-avatar-96.webp 1x, photos/sean-avatar-256.webp 2x"><img class="pc-ava" src="photos/sean-avatar-96.jpg" srcset="photos/sean-avatar-96.jpg 1x, photos/sean-avatar-256.jpg 2x" width="46" height="46" alt=""></picture>
+      <span class="pc-launch-text"><strong id="pc-launch-name">Sean from PerformCore</strong><span>Need a quick answer?</span></span>
     </button>
     <div class="pc-card" id="pc-card" hidden>
       <div class="pc-head">
-        <svg class="pc-ava" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#4CAF50"/><circle cx="17" cy="20" r="2.3" fill="#06170a"/><circle cx="31" cy="20" r="2.3" fill="#06170a"/><path d="M16 29c2.2 3 5 4.4 8 4.4s5.8-1.4 8-4.4" fill="none" stroke="#06170a" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <picture class="pc-face"><source type="image/webp" srcset="photos/sean-avatar-96.webp 1x, photos/sean-avatar-256.webp 2x"><img class="pc-ava" src="photos/sean-avatar-96.jpg" srcset="photos/sean-avatar-96.jpg 1x, photos/sean-avatar-256.jpg 2x" width="46" height="46" alt=""></picture>
         <div>
-          <h2 class="pc-title" id="pc-title">Alex from PerformCore</h2>
+          <h2 class="pc-title" id="pc-title">Sean from PerformCore</h2>
           <p class="pc-sub" id="pc-sub">Need a quick answer? Ask me about a job.</p>
         </div>
         <button type="button" class="pc-close" id="pc-close" aria-label="Close chat">&times;</button>
       </div>
-      <div class="pc-log" id="pc-log" role="log" aria-live="polite" aria-label="Chat with Alex from PerformCore"></div>
+      <div class="pc-log" id="pc-log" role="log" aria-live="polite" aria-label="Chat with Sean from PerformCore"></div>
       <div class="pc-chips" id="pc-chips"></div>
       <form class="pc-form" id="pc-form" autocomplete="off">
         <button type="button" class="pc-iconbtn" id="pc-mic" hidden aria-label="Ask by voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -350,7 +351,7 @@ footer a{color:#e3e8e4}
   </div>
 </section>
 <button type="button" class="pc-pill" id="pc-pill">
-  <svg class="pc-ava" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#4CAF50"/><circle cx="17" cy="20" r="2.3" fill="#06170a"/><circle cx="31" cy="20" r="2.3" fill="#06170a"/><path d="M16 29c2.2 3 5 4.4 8 4.4s5.8-1.4 8-4.4" fill="none" stroke="#06170a" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <picture class="pc-face"><source type="image/webp" srcset="photos/sean-avatar-96.webp 1x, photos/sean-avatar-256.webp 2x"><img class="pc-ava" src="photos/sean-avatar-96.jpg" srcset="photos/sean-avatar-96.jpg 1x, photos/sean-avatar-256.jpg 2x" width="46" height="46" alt=""></picture>
   <span id="pc-pill-label">Need a quick answer?</span>
 </button>
 

@@ -35,7 +35,7 @@ expect("brands", ["do you use xpel or llumar?"], (l) => [["defer", /don't have/.
 expect("hours", ["what are your hours"], (l) => [["defer", /don't have our hours/.test(l[1])]]);
 expect("miami", ["do you tint in miami?"], (l) => [["outside", /outside/.test(l[1])]]);
 expect("naples", ["do you serve naples"], (l) => [["yes", /^Yes/.test(l[1])]]);
-expect("hello", ["hi"], (l) => [["greet", /Hey! I'm Alex/.test(l[1])], ["ask", /What are you looking to get tinted\?/.test(l[1])], ["two texts", l.messages ? l.messages.length === 2 : true], ["no robot label", !/\b(AI|bot|assistant|demo)\b|How may I assist/i.test(l[1])]]);
+expect("hello", ["hi"], (l) => [["greet", /Hey! I'm Sean/.test(l[1])], ["ask", /What are you looking to get tinted\?/.test(l[1])], ["two texts", l.messages ? l.messages.length === 2 : true], ["no robot label", !/\b(AI|bot|assistant|demo)\b|How may I assist/i.test(l[1])]]);
 expect("residential price", ["how much to tint my home windows"], (l) => [["sqft", /per square foot/.test(l[1])], ["no $", !/\$\s?\d/.test(l[1])]]);
 expect("price generic", ["how much does it cost?", "my home"], (l) => [["sqft", /per square foot/.test(l[1])]]);
 expect("hurricane", ["is it hurricane rated"], (l) => [["no promise", /won't promise|don't have/.test(l[1])]]);
@@ -50,7 +50,7 @@ expect("remembers sedan", ["I've got a sedan", "how much for the windshield?"], 
 expect("removal", ["I need old tint removed"], (l) => [["removal", /old-tint removal/.test(l[1])]]);
 expect("are you a bot", ["are you a bot?"], (l) => [["honest", /virtual assistant/.test(l[1])], ["sean", /Sean/.test(l[1])], ["form", /free quote form/.test(l[1])], ["not human", !/I'?m (a )?(real )?(human|person)|I am human|yes,? I'?m real/i.test(l[1])]]);
 expect("are you real", ["are you a real person?"], (l) => [["honest", /virtual assistant/.test(l[1])], ["not human", !/I'?m (a )?human|I'?m a real person/i.test(l[1])]]);
-expect("who are you", ["who are you?"], (l) => [["name", /I'm Alex/.test(l[1])], ["no assistant label", !/virtual assistant|\bAI\b|\bbot\b/i.test(l[1])]]);
+expect("who are you", ["who are you?"], (l) => [["name", /I'm Sean/.test(l[1])], ["no assistant label", !/virtual assistant|\bAI\b|\bbot\b/i.test(l[1])]]);
 globalThis.PC_CHAT = { name: "Sam" };
 expect("rename chat", ["hi"], (l) => [["sam", /I'm Sam/.test(l[1])]]);
 delete globalThis.PC_CHAT;
