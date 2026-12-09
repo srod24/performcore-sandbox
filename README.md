@@ -4,7 +4,7 @@ Production candidate for [performcoregroup.com](https://performcoregroup.com/) (
 
 Page order: sticky tap-to-call + phone at top, guarantee hero, "Need a quick answer?" chat, video, problem > agitate > action copy, real-work gallery, the Key West Express ferry clip, services, how a job runs, free-quote form, sticky call/quote bar on phones. The only two actions anywhere are **call** or **get a free quote**. The Marine quote button pre-selects Marine.
 
-Reviews, the home-job photo, and the guarantee fine print stay off the page until Sean adds them. The drop-in spots are at the top of `public/index.html`: `PC_PHOTOS.home`, and `PC_CONTENT.guaranteeFinePrint` / `PC_CONTENT.reviews`.
+The home-job photo stays off the page until Sean adds it at `PC_PHOTOS.home`. Real Google reviews go in `PC_CONTENT.reviews`; an empty list draws no review section. The workmanship guarantee fine print is on the page under the green band and in the footer.
 
 ## Leads
 
@@ -36,8 +36,8 @@ The live site is GitHub Pages for `srod24/performcore-site`, with `CNAME` `perfo
 
 ## What Sean still adds
 
-- Three real Google reviews in `window.PC_CONTENT.reviews` (`name`, `place`, `stars`, `text`). An empty list hides the section.
-- Guarantee fine print in `window.PC_CONTENT.guaranteeFinePrint` (what "redo it free" covers, for how long, film-maker warranty). Blank hides the line. The chat uses the same string once it is set.
+- Three real Google reviews in `window.PC_CONTENT.reviews` (`name`, `place`, `stars`, `text`). An empty list shows no review section.
+- The workmanship guarantee fine print is already on the page. Do not replace it with a shorter version.
 - A home-job photo: put the file in `public/photos/` and set `PC_PHOTOS.home` to its path. Blank hides the gallery tile and the Home row keeps its number.
 
 ## Helper

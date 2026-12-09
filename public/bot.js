@@ -238,11 +238,6 @@
     for (var i = 0; i < parts.length; i++) if (parts[i] && String(parts[i]).trim()) list.push(String(parts[i]).trim());
     return { text: list.join("\n\n"), messages: list, quick: quick || [] };
   }
-  function guaranteeFinePrint() {
-    var t = pageConfig().PC_CONTENT && pageConfig().PC_CONTENT.guaranteeFinePrint;
-    return t && String(t).trim() ? String(t).trim() : "";
-  }
-
   // ---------- The bot ----------
   function create() {
     var ctx = {
@@ -517,9 +512,7 @@
         case "area": touch("area"); return offerLead(areaAnswer(t), ["Yes, get my quote"]);
         case "warranty":
           touch("guarantee question");
-          var fp = guaranteeFinePrint();
-          if (fp) return offerLead("Our promise is simple: **the most thorough window tint in Naples, guaranteed, or we redo it free.**\n" + fp, ["Yes, get my quote"]);
-          return offerLead("Our promise is simple: **the most thorough window tint in Naples, guaranteed, or we redo it free.**\nI don't have the fine print in front of me (film maker warranty, what's covered, for how long), so I won't guess. The team will walk you through it with your free quote.", ["Yes, get my quote"]);
+          return bubbles(["Yeah. If you see bubbles, peeling, lifting edges, or dirt under the film within 30 days, bring it back and we'll redo it free.", "That starts once the job is paid in full."], []);
         case "brands": touch("film brands question"); return defer("our film brand and type list");
         case "hours": touch("hours question"); return offerLead("I don't have our hours on hand. Call " + PHONE + " or leave your number and the team will get back to you.", ["Yes, get my quote"]);
         case "payment": touch("payment question"); return defer("payment and deposit details");

@@ -47,18 +47,12 @@ window.PC_PHOTOS = {
 };
 </script>
 <script>
-/* TODO(Sean): the only place reviews and the guarantee fine print are filled in.
-   Leave the fine print blank and reviews empty until the real copy exists.
-   The headline "Guaranteed, or we redo it free." stays either way. */
 /* The only place to rename the chat. Visitors see "{name} from PerformCore". */
 window.PC_CHAT = { name: "Sean" };
+/* Real customer reviews only. Leave reviews as [] and no review section is shown.
+   When Sean adds real Google reviews, each item is { name, place, stars, text }. */
 window.PC_CONTENT = {
-  guaranteeFinePrint: "",
-  reviews: [
-    // { name: "First name and last initial", place: "Naples", stars: 5, text: "Paste one real Google review." },
-    // { name: "", place: "", stars: 5, text: "" },
-    // { name: "", place: "", stars: 5, text: "" }
-  ]
+  reviews: []
 };
 </script>
 
@@ -183,7 +177,8 @@ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(1
 .pas p{margin:0;color:var(--stone);font-size:15.5px}
 .guarantee{background:var(--green);color:#06170a;padding:18px 18px;margin-top:6px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .guarantee h3{font-size:1.2rem;line-height:1.15;text-transform:uppercase;margin-bottom:4px}.guarantee p{margin:0;font-weight:600}
-.guarantee .fine{margin:8px 0 0;font-size:13.5px;font-weight:650;line-height:1.45}
+.fineprint{margin:12px 0 0;font:600 12.5px/1.45 var(--font-body);color:#c5cdc6}
+footer .fineprint{margin-top:16px;font-size:12px;color:#8b948e}
 
 /* Ferry clip: portrait phone footage (9:16), centered, shown between the gallery and the services */
 .ferry-vid .ph.fv{aspect-ratio:9/16;width:min(100%,340px);margin:14px auto 0}
@@ -313,7 +308,7 @@ footer a{color:#e3e8e4}
   </div>
   <div class="hero-copy">
     <p class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Naples, FL · Collier &amp; Lee counties</p>
-    <h1 id="h1">The most thorough window tint in Naples.<em>Guaranteed, or we redo it free.</em></h1>
+    <h1 id="h1">The most thorough window tint in Naples.<em>Guaranteed, or we redo it free*</em></h1>
     <p class="sub">Beat heat, glare, UV, and fading. Auto, home, and commercial.</p>
     <div class="btns">
       <a class="btn btn-call" href="tel:+12392969853"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 296-9853</a>
@@ -398,7 +393,7 @@ footer a{color:#e3e8e4}
     <div class="cta-strip">
       <p class="cta-say">Want to know what it costs for your glass?</p>
       <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
-      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free*</li></ul>
     </div>
   </div>
 </section>
@@ -421,7 +416,7 @@ footer a{color:#e3e8e4}
       <div class="cta-strip">
         <p class="cta-say">Like what you see? Talk to Sean.</p>
         <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
-        <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+        <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free*</li></ul>
       </div>
     </div>
   </div>
@@ -438,10 +433,10 @@ footer a{color:#e3e8e4}
       <li><span class="tag">Your next step</span><h3>Do it thorough, do it once</h3><p>We measure, quote in writing, prep the glass, trim every edge and walk it with you.</p></li>
     </ol>
     <div class="guarantee">
-      <h3>Guaranteed, or we redo it free.</h3>
+      <h3>Guaranteed, or we redo it free*</h3>
       <p>The most thorough window tint in Naples.</p>
-      <p class="fine" id="guarantee-fine" hidden></p>
     </div>
+    <p class="fineprint">*Our workmanship guarantee: if you see bubbles, peeling, lifting edges, or dirt or debris trapped under the film within 30 days of install, bring it back and we'll redo the affected window(s) free. Guarantee starts once the job is paid in full. Not covered: damage from accidents, scratches, cleaning with ammonia or abrasive products, rolling windows down before the cure time we give you, normal curing haze or small water pockets that clear on their own in the first few weeks, existing glass chips or cracks, defroster lines, or tint removed or altered by someone else. Film itself is covered by the manufacturer's warranty, where offered. Shade and legal-limit choices are the customer's. Questions: (239) 296-9853 or hello@performcoregroup.com.</p>
     <div class="cta-strip">
       <p class="cta-say">Get it done right the first time.</p>
       <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
@@ -469,7 +464,7 @@ footer a{color:#e3e8e4}
     <div class="cta-strip">
       <p class="cta-say">Want this finish on your car, building or boat?</p>
       <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
-      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free*</li></ul>
     </div>
   </div>
 </section>
@@ -483,7 +478,7 @@ footer a{color:#e3e8e4}
     <div class="cta-strip">
       <p class="cta-say">Want this on your boat? Talk to Sean.</p>
       <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote" data-service="Marine">Get my free quote</a></div>
-      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free*</li></ul>
     </div>
   </div>
 </section>
@@ -521,21 +516,7 @@ footer a{color:#e3e8e4}
     <div class="cta-strip">
       <p class="cta-say">Start with step one.</p>
       <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
-      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- Reviews stay hidden until window.PC_CONTENT.reviews has real Google reviews. -->
-<section class="sec" id="reviews" hidden aria-labelledby="rH">
-  <div class="wrap">
-    <p class="kicker">What customers say</p>
-    <h2 class="big" id="rH">Neighbors who stopped sweating.</h2>
-    <div class="rev" id="review-cards"></div>
-    <div class="cta-strip">
-      <p class="cta-say">Ready for your free quote?</p>
-      <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
-      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+      <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free*</li></ul>
     </div>
   </div>
 </section>
@@ -549,7 +530,7 @@ footer a{color:#e3e8e4}
         <h2 class="big" id="qH">Get your free quote. We'll call you back.</h2>
         <p class="lead">Name and phone is all we need. Prefer to talk now?</p>
         <a class="btn btn-call" href="tel:+12392969853"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 296-9853</a>
-        <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free</li></ul>
+        <ul class="trust-line"><li>Free exact quote</li><li>Guaranteed, or we redo it free*</li></ul>
       </div>
       <div>
         <form class="qform" id="qform" novalidate>
@@ -582,6 +563,7 @@ footer a{color:#e3e8e4}
     <strong style="color:#fff;font-family:var(--font-heading)">PerformCore</strong><br>
     Window tint and film. Naples, Florida. Serving Collier and Lee County.<br>
     <a href="tel:+12392969853">(239) 296-9853</a> &middot; <a href="mailto:hello@performcoregroup.com">hello@performcoregroup.com</a>
+    <p class="fineprint">*Our workmanship guarantee: if you see bubbles, peeling, lifting edges, or dirt or debris trapped under the film within 30 days of install, bring it back and we'll redo the affected window(s) free. Guarantee starts once the job is paid in full. Not covered: damage from accidents, scratches, cleaning with ammonia or abrasive products, rolling windows down before the cure time we give you, normal curing haze or small water pockets that clear on their own in the first few weeks, existing glass chips or cracks, defroster lines, or tint removed or altered by someone else. Film itself is covered by the manufacturer's warranty, where offered. Shade and legal-limit choices are the customer's. Questions: (239) 296-9853 or hello@performcoregroup.com.</p>
   </div>
 </footer>
 
@@ -673,33 +655,53 @@ footer a{color:#e3e8e4}
 })();
 </script>
 <script>
-/* Show Sean's guarantee fine print, real reviews, and the home-job photo only after they are filled in at the top of this file. */
+/* Reviews render only when PC_CONTENT.reviews has real entries. An empty list adds nothing to the page. */
 (function () {
   var C = window.PC_CONTENT || {};
-  var fine = String(C.guaranteeFinePrint || "").trim();
-  var fineEl = document.getElementById("guarantee-fine");
-  if (fine && fineEl) { fineEl.hidden = false; fineEl.textContent = fine; }
   var reviews = Array.isArray(C.reviews) ? C.reviews.filter(function (r) { return r && String(r.text || "").trim() && String(r.name || "").trim(); }) : [];
-  var sec = document.getElementById("reviews");
-  var box = document.getElementById("review-cards");
-  if (reviews.length && sec && box) {
-    reviews.forEach(function (r) {
-      var card = document.createElement("div");
-      card.className = "rcard";
-      var stars = Math.max(1, Math.min(5, parseInt(r.stars, 10) || 5));
-      var star = document.createElement("div");
-      star.className = "stars";
-      star.setAttribute("aria-label", stars + " stars");
-      star.textContent = "\u2605".repeat(stars);
-      var p = document.createElement("p");
-      p.textContent = String(r.text);
-      var small = document.createElement("small");
-      small.textContent = r.place ? (String(r.name) + ", " + String(r.place)) : String(r.name);
-      card.appendChild(star); card.appendChild(p); card.appendChild(small);
-      box.appendChild(card);
-    });
-    sec.hidden = false;
-  }
+  if (!reviews.length) return;
+  var quote = document.getElementById("quote");
+  if (!quote) return;
+  var sec = document.createElement("section");
+  sec.className = "sec";
+  sec.id = "reviews";
+  var wrap = document.createElement("div");
+  wrap.className = "wrap";
+  var kicker = document.createElement("p");
+  kicker.className = "kicker";
+  kicker.textContent = "What customers say";
+  var h = document.createElement("h2");
+  h.className = "big";
+  h.id = "rH";
+  h.textContent = "Neighbors who stopped sweating.";
+  var box = document.createElement("div");
+  box.className = "rev";
+  reviews.forEach(function (r) {
+    var card = document.createElement("div");
+    card.className = "rcard";
+    if (r.stars) {
+      var n = Math.max(1, Math.min(5, parseInt(r.stars, 10) || 0));
+      if (n) {
+        var star = document.createElement("div");
+        star.className = "stars";
+        star.setAttribute("aria-label", n + " stars");
+        star.textContent = "\u2605".repeat(n);
+        card.appendChild(star);
+      }
+    }
+    var p = document.createElement("p");
+    p.textContent = String(r.text);
+    var small = document.createElement("small");
+    small.textContent = r.place ? (String(r.name) + ", " + String(r.place)) : String(r.name);
+    card.appendChild(p);
+    card.appendChild(small);
+    box.appendChild(card);
+  });
+  wrap.appendChild(kicker);
+  wrap.appendChild(h);
+  wrap.appendChild(box);
+  sec.appendChild(wrap);
+  quote.parentNode.insertBefore(sec, quote);
 })();
 </script>
 <script>
