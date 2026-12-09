@@ -11,6 +11,17 @@
   var pill = document.getElementById("pc-pill");
   if (!log || !window.PCBot) return;
 
+  var chatCfg = window.PC_CHAT || {};
+  var person = String(chatCfg.name || "Alex").trim() || "Alex";
+  var personLabel = person + " from PerformCore";
+  function paintName(id) { var el = document.getElementById(id); if (el) el.textContent = id === "pc-sub" ? "Need a quick answer? Ask me about a job." : personLabel; }
+  paintName("pc-launch-name");
+  paintName("pc-title");
+  var subEl = document.getElementById("pc-sub");
+  if (subEl) subEl.textContent = "Text me a question. I'll keep it short.";
+  var logLabel = document.getElementById("pc-log");
+  if (logLabel) logLabel.setAttribute("aria-label", "Chat with " + personLabel);
+
   var bot = PCBot.create();
   var asked = {};
   var transcript = [];
@@ -22,6 +33,7 @@
     return esc(s)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/\(239\) 296-9853/g, '<a href="tel:+12392969853">(239) 296-9853</a>')
+      .replace(/free quote form/g, '<a href="#quote">free quote form</a>')
       .replace(/\n/g, "<br>");
   }
   function plain(s) { return String(s).replace(/\*\*/g, "").replace(/•/g, "").replace(/\n+/g, ". ").replace(/\s+/g, " ").replace(/\bVLT\b/g, "V L T").replace(/AS-1/g, "A S 1"); }
@@ -52,8 +64,6 @@
       chipsEl.appendChild(b);
     });
   }
-  function chipsLeft() { return PCBot.SUGGESTED_QUESTIONS.filter(function (q) { return !asked[q]; }); }
-
   function speak(text) {
     if (!speakOn || !("speechSynthesis" in window)) return;
     try { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(plain(text)); u.lang = "en-US"; u.rate = 1.02; window.speechSynthesis.speak(u); } catch (e) {}
@@ -62,7 +72,7 @@
   function saveLead(lead) {
     var body = {
       name: lead.name, phone: lead.phone, service: lead.interest, topics: lead.topics,
-      source: "AI helper chat", transcript: transcript.slice(-14).join("\n"),
+      source: person + " chat", transcript: transcript.slice(-14).join("\n"),
       page: location.href.slice(0, 300)
     };
     return window.PCLead.submit(body)
@@ -77,19 +87,35 @@
     asked[text] = true;
     addMsg("user", text);
     input.value = "";
-    var typing = document.createElement("div"); typing.className = "pc-msg pc-bot"; typing.innerHTML = '<span class="pc-typing"><b></b><b></b><b></b></span>';
-    log.appendChild(typing); scrollLog();
     setChips([]);
-    setTimeout(function () {
-      var r = bot.handle(text);
-      typing.remove();
-      addMsg("bot", r.text);
-      speak(r.text);
-      var q = (r.quick && r.quick.length) ? r.quick : (bot.state.lead || bot.state.awaiting ? [] : chipsLeft());
-      setChips(q, (r.quick && r.quick.length) ? "" : (q.length ? "Try asking" : ""));
-      if (r.lead) saveLead(r.lead);
-      busy = false;
-    }, 280);
+    showReplies(bot.handle(text));
+  }
+
+  function showReplies(r) {
+    var parts = (r.messages && r.messages.length) ? r.messages.slice() : [r.text];
+    var i = 0;
+    function step() {
+      var typing = document.createElement("div");
+      typing.className = "pc-msg pc-bot";
+      typing.innerHTML = '<span class="pc-typing" aria-hidden="true"><b></b><b></b><b></b></span>';
+      log.appendChild(typing); scrollLog();
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var wait = reduce ? 20 : Math.min(850, 380 + Math.min(String(parts[i] || "").length, 90) * 4);
+      setTimeout(function () {
+        typing.remove();
+        addMsg("bot", parts[i]);
+        speak(parts[i]);
+        i++;
+        if (i < parts.length) step();
+        else {
+          setChips(r.quick || [], "");
+          if (r.lead) saveLead(r.lead);
+          busy = false;
+        }
+      }, wait);
+    }
+    if (!parts.length || !parts[0]) { busy = false; return; }
+    step();
   }
 
   form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
@@ -122,15 +148,30 @@
     });
   }
 
-  // Greeting
+  // Two short texts, ready when the panel opens. Not included in a later lead transcript.
   var g = bot.greeting();
-  addMsg("bot", g.text);
-  setChips(g.quick, "Tap a question");
+  (g.messages || [g.text]).forEach(function (p) { addMsg("bot", p); });
+  setChips([], "");
   transcript.length = 0;
 
-  // Floating pill when the helper scrolls out of view
+  var launch = document.getElementById("pc-launch");
+  var closeBtn = document.getElementById("pc-close");
+  function setOpen(open) {
+    if (!card) return;
+    card.hidden = !open;
+    if (launch) { launch.hidden = !!open; launch.setAttribute("aria-expanded", open ? "true" : "false"); }
+    if (open) setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  if (launch) launch.addEventListener("click", function () { setOpen(true); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false); });
+
+  // Same launcher, parked at the corner once the chat scrolls away.
   if (pill && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (en) { pill.classList.toggle("pc-show", !en[0].isIntersecting); }, { threshold: 0.05 }).observe(card);
-    pill.addEventListener("click", function () { card.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { input.focus({ preventScroll: true }); }, 450); });
+    var watch = launch || card;
+    new IntersectionObserver(function (en) { pill.classList.toggle("pc-show", !en[0].isIntersecting); }, { threshold: 0.05 }).observe(watch);
+    pill.addEventListener("click", function () {
+      setOpen(true);
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 })();

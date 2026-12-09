@@ -1,7 +1,8 @@
 /* PerformCore helper: rule-based retrieval bot over a small knowledge base.
    Every fact below comes from performcoregroup.com (live site, checked 2026-12-03)
    or from Florida Statutes 316.2952-316.2955 (window tint law).
-   NO prices exist on the site, so the bot never quotes one.
+   The only dollar prices it may quote are full windshield tint. Every other price
+   is a quote from the team. Windshield answers never cite Florida tint rules.
    Works in the browser and in Node (for tests). No network calls. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -14,8 +15,7 @@
 
   // ---------- Knowledge base (facts only) ----------
   var KB = {
-    greet:
-      "Hi! I'm PerformCore's AI helper. Ask me anything about window tint and film: price, Florida law, how a job works. No sign-up needed.",
+    greet: "",
     about:
       "PerformCore installs window film on **homes, commercial buildings and vehicles** in Naples and across **Collier and Lee counties**.\nFilm helps with heat, glare, UV fading and privacy, and you don't have to replace a single window.",
     auto:
@@ -23,13 +23,13 @@
     res:
       "Yes, residential is one of our three divisions: homes and new construction, for homeowners, builders and HOAs.\nWe measure on site and price **per square foot by the film you pick**. You can even mix films room by room if it makes sense.",
     com:
-      "Yes, commercial is one of our three divisions: **offices, gyms and plazas**, and storefront glass too. We cut heat and glare for tenants and staff, and we schedule around your business hours.\nYou get a written quote, priced per square foot by film type, with every window and film listed before we start. For street-facing glass and storefronts we also have daytime privacy films.",
+      "Yep. Offices, gyms and plazas, plus storefront glass. We schedule around your business hours, and the quote lists every window before we start.",
     mar:
       "Yes, we do marine too: **boat windshields and cabin glass**. We'll give you a free exact written quote for your boat.",
     builder:
       "We work with general contractors, builders, property managers and HOAs in Collier and Lee counties. Film goes in on your schedule, priced by square foot, with **one point of contact for the whole job**.",
     heat:
-      "Yes, that's the big reason people do it. Rooms that face the afternoon sun stay cooler, and the AC runs less. It also cuts glare (so you can see screens and TVs at 4 p.m.) and slows UV fading of floors, furniture and art, all without replacing a single window.\nI won't promise an exact savings number, because it depends on your glass, the film and the sun exposure. We measure on site and put every film and square foot on a written quote.",
+      "Yeah. Rooms that bake in the afternoon stay cooler, and the AC runs less. It also cuts glare and slows fading. Savings depend on the glass, so we measure before we promise a number.",
     heat_auto:
       "Yes. Our automotive film blocks UV, cuts glare and keeps your interior cooler, which matters a lot in the Florida sun.",
     glare:
@@ -41,7 +41,7 @@
     security:
       "Security and shatter protection is something you can ask us about; it's one of the options on our quote form. I don't have film specs or ratings in front of me, so I won't promise specifics. The team can go over what's possible for your glass.",
     process:
-      "Here's how a job runs:\n**1. Site visit and measure.** We look at the glass, the sun exposure and what's bothering you.\n**2. Written quote.** Priced per square foot by film type, mixing films room by room if it makes sense.\n**3. Clean install.** Glass prepped, film applied, edges trimmed, floors protected.\n**4. Walkthrough.** We check every pane with you and go over cure time and care.\nNo guessing on price: you see every window, film and square foot before we start.",
+      "We start with a site visit and measure, then a written quote before any film goes on. After the install we do a walkthrough with you.",
     guarantee:
       "Our promise: the most thorough window tint in Naples, guaranteed, or we redo it free.",
     areaYes:
@@ -106,27 +106,19 @@
 
   // Florida tint law (FS 316.2952-2955). General info only.
   var LAW_BASE =
-    "Here are Florida's basics (VLT = how much light gets through, so a bigger number is lighter):\n" +
-    "• **Front side windows:** at least **28%** VLT, on any vehicle\n" +
-    "• **Back side windows and rear glass:** at least **15%** on cars; at least **6%** on SUVs, trucks and vans\n" +
-    "• **Windshield:** only a clear strip across the top, above the AS-1 line\n" +
-    "• **Reflectivity:** front sides 25% max, back 35% max\n" +
-    "• Readings have a **±3%** tolerance, and installers must put a compliance label on the driver's door jamb.\n" +
-    "This is general info, not legal advice. Tell us your vehicle and the look you want, and we can go over shades that fit.";
+    "Front side windows have to let at least 28% of the light through. The back and rear are 15% on cars, and 6% on SUVs, trucks and vans.";
 
   function lawAnswer(t, raw) {
     var nums = [];
     var m, re = /(\d{1,2})\s*(%|percent|pct)/g;
     while ((m = re.exec(t))) nums.push(parseInt(m[1], 10));
     if (!nums.length) { var m2 = t.match(/\b(5|8|10|15|20|25|28|30|35|40|50|70)\b(?!\d)/); if (m2 && /(tint|shade|dark|legal|limo|film|%)/.test(t)) nums.push(parseInt(m2[1], 10)); }
-    if (/windshield|visor|sun strip|top of the windshield|eyebrow/.test(t) && !nums.length)
-      return "Florida allows tint on the windshield only as a **clear strip across the top**, above the AS-1 line (the little mark near the top corner of the glass). Anything lower, in the driver's forward view, isn't allowed. We do windshield strips, so you can get that cool-down legally. This is general info, not legal advice.";
     if (/(ticket|pulled over|police|cop|fine|inspection|sticker|label|certif)/.test(t) && !nums.length)
-      return "In Florida, tint that's too dark is a **non-moving traffic infraction** (a ticket). Installers have to put a **compliance label** on the driver's door jamb naming the film and the installer. Readings have a ±3% tolerance. This is general info, not legal advice.\n\nSend us your vehicle and the look you want, and we can go over shades that fit.";
+      return "Too-dark tint is a non-moving traffic infraction, basically a ticket. What are you driving?";
     if (/(reflect|mirror|chrome|metal)/.test(t) && !nums.length)
-      return "Florida caps reflectivity at **25% on front side windows** and **35% on back side and rear windows**. So very mirror-looking film is out. This is general info, not legal advice.";
+      return "Florida caps reflectivity at 25% on the front sides and 35% on the back. Really mirror-looking film is out.";
     if (/(medical|exempt)/.test(t))
-      return "Florida does have a medical exemption process for darker tint, run through the state, not by installers. Ask the team about it and we'll point you the right way. Otherwise the limits are 28% front sides, 15% (cars) or 6% (SUVs/trucks/vans) behind the driver. General info, not legal advice.";
+      return "Florida does have a medical exemption, but it goes through the state, not through us. Otherwise it's 28% on the front sides, 15% on the back of a car, and 6% on an SUV, truck or van.";
     if (nums.length) {
       var n = nums[0];
       var lines = [];
@@ -136,12 +128,41 @@
         lines.push("**" + n + "%** is darker than Florida allows for **front side windows** (minimum 28%, with a ±3% tolerance).");
         if (rear === "suv") lines.push(n >= 6 ? "On an **SUV, truck or van**, " + n + "% is OK on the back sides and rear glass (minimum 6%)." : "It's also below the 6% minimum for the back of an SUV, truck or van.");
         else if (rear === "car") lines.push(n >= 15 ? "On a **car**, " + n + "% is OK on the back sides and rear glass (minimum 15%)." : "On a car it's also below the 15% minimum for back sides and rear glass.");
-        else lines.push("Behind the driver, the minimum is **15% on cars** and **6% on SUVs, trucks and vans**, so " + n + "% " + (n >= 15 ? "works on the back of any vehicle." : n >= 6 ? "works on the back of an SUV, truck or van, but not a car." : "is too dark even for the back."));
+        else lines.push("Behind the driver it's 15% on cars and 6% on SUVs, trucks and vans, so " + n + "% " + (n >= 15 ? "works on the back of any vehicle." : n >= 6 ? "works on the back of an SUV, truck or van, but not a car." : "is too dark even for the back."));
       }
-      lines.push("General info, not legal advice. Tell us your vehicle and we'll go over shades that fit.");
-      return lines.join("\n");
+      return lines.join(" ");
     }
     return LAW_BASE;
+  }
+
+  // Full windshield prices only. These answers never cite Florida tint rules.
+  var WS_CONFIRM = "The final price is confirmed when you request a quote. Use the free quote form and we'll lock it in.";
+  var WS_UNLISTED = "The team will send a quote. Use the free quote form and we'll take it from there.";
+
+  function asksWindshield(t) { return /\b(windshields?|windscreens?)\b/.test(t); }
+
+  function windshieldTier(t) {
+    if (/\b(f-?\s?(2[5-9]\d|[3-9]\d\d)|[2-9]500|super duty|heavy[- ]duty|dually|duallie)\b/.test(t)) return "heavy";
+    if (/\b(f-?\s?150|1500|tundra|titan|full[- ]size)\b/.test(t)) return "full";
+    if (/\b(silverado|sierra|ram)\b/.test(t)) return "truck";
+    if (/\b(tacoma|colorado|canyon|ranger|frontier|ridgeline|gladiator|mid-?size|compact truck|small truck|car|cars|sedan|coupe|suv|crossover|minivan|van|tesla|civic|accord|camry|corolla|mustang|camaro|corvette|wrangler|4runner|rav4|cr-?v|pilot|highlander|explorer|tahoe|suburban|escalade)\b/.test(t)) return "regular";
+    if (/\b(trucks?|pickups?)\b/.test(t)) return "truck";
+    if (/\b(19|20)\d{2}\b/.test(t) || /\b(toyota|honda|bmw|mercedes|audi|lexus|hyundai|kia|subaru|mazda|volkswagen|porsche|acura|infiniti|volvo)\b/.test(t)) return "regular";
+    return "unknown";
+  }
+
+  function windshieldCopy(t, label) {
+    var strip = /\b(strip|eyebrow|visor)\b/.test(t) && !/\b(full|whole|entire)\b/.test(t);
+    var tier = windshieldTier(t);
+    var yours = label ? "your " + label : "";
+    var price;
+    if (tier === "heavy") price = yours ? "A full windshield on " + yours + " is **$200**." : "A full windshield on a heavy-duty truck (F-250, 2500 and bigger) is **$200**.";
+    else if (tier === "full") price = yours ? "A full windshield on " + yours + " is **$175 to $200**, depending on the truck." : "A full windshield on a full-size truck is **$175 to $200**, depending on the truck.";
+    else if (tier === "regular") price = yours ? "A full windshield on " + yours + " is **$150**." : "A full windshield on a car, SUV, or small or midsize truck is **$150**.";
+    else if (tier === "truck") price = "For trucks, a full windshield is **$150** on a small or midsize truck, **$175 to $200** on a full-size truck (depending on the truck), and **$200** on a heavy-duty truck (F-250, 2500 and bigger).";
+    else price = "A full windshield is **$150** on cars, SUVs, and small or midsize trucks. Full-size trucks are **$175 to $200**, depending on the truck. Heavy-duty trucks (F-250, 2500 and bigger) are **$200**.";
+    if (strip) price += " That's the full windshield. I don't have a separate number for a strip only.";
+    return price + "\n\n" + WS_CONFIRM;
   }
 
   // ---------- Intent scoring ----------
@@ -153,7 +174,7 @@
     { id: "callback", w: [[/\b(call me|call me back|text me|have someone call|someone call|reach out to me|get back to me|contact me|schedule|book|appointment|set up|set me up|sign me up|come out|send someone|come by|come look|come measure|estimate at|free estimate|i want to (get|book|schedule|do|tint)|i'?d like to (get|book|schedule|tint)|let'?s do it|get started)\b/, 4]] },
     { id: "contact", w: [[/\b(phone number|your number|email address|your email|contact (info|information|you)|how (do|can) i (reach|contact|call)|where are you located|your address|street address|shop address|walk in|walk-in|stop by|drop by|showroom)\b/, 5]] },
     { id: "price", w: [[/\b(how much|price|prices|pricing|cost|costs|costing|quote|estimate|rates?|charge|cheap|cheaper|affordable|expensive|budget|per square foot|per sq|sq ?ft|ballpark|starting at|starting from|\$)\b|\$/, 5], [/\bwhat('s| is| are) (the )?(price|cost|rate)/, 3]] },
-    { id: "law", w: [[/\b(legal|illegal|law|laws|ticket|tickets|vlt|limo|pulled over|police|cop|cops|inspection|compliance|allowed|florida|florida's|fl law|state law|regulation|how dark|darkest|too dark|medical exemption|exemption|reflective|mirror|%|percent)\b|%/, 5], [/\b(what|which) (tint|shade|percent|percentage)\b/, 3], [/\bwindshield\b/, 2]] },
+    { id: "law", w: [[/\b(legal|illegal|law|laws|ticket|tickets|vlt|limo|pulled over|police|cop|cops|inspection|compliance|allowed|florida|florida's|fl law|state law|regulation|how dark|darkest|too dark|medical exemption|exemption|reflective|mirror|%|percent)\b|%/, 5], [/\b(what|which) (tint|shade|percent|percentage)\b/, 3]] },
     { id: "heat", w: [[/\b(cool|cooler|cooling|heat|hot|ac|a\/c|air condition\w*|energy|electric|electric bill|utility|sun|sunny|warm|temperature|baking|sweat\w*|infrared|ir rejection)\b/, 4], [/\b(really|actually) (work|help|cool|make a difference)\b|\bworth it\b|\bdoes it work\b|\bdoes (window )?(film|tint) (work|help)\b/, 3]] },
     { id: "glare", w: [[/\b(glare|squint\w*|reflection|tv|screen|screens|bright|blinding)\b/, 5]] },
     { id: "uv", w: [[/\b(uv|fade|fading|faded|sun damage|furniture|floors?|flooring|art|artwork|rug|rugs|skin|cancer|bleach\w*)\b/, 5]] },
@@ -201,9 +222,24 @@
     return s.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
   }
 
+  function pageConfig() {
+    return typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : {});
+  }
+  function personaName() {
+    var n = pageConfig().PC_CHAT && pageConfig().PC_CHAT.name;
+    n = n && String(n).trim();
+    return n || "Alex";
+  }
+  function greetParts() {
+    return ["Hey! I'm " + personaName() + ".", "What are you looking to get tinted?"];
+  }
+  function bubbles(parts, quick) {
+    var list = [];
+    for (var i = 0; i < parts.length; i++) if (parts[i] && String(parts[i]).trim()) list.push(String(parts[i]).trim());
+    return { text: list.join("\n\n"), messages: list, quick: quick || [] };
+  }
   function guaranteeFinePrint() {
-    var g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : {});
-    var t = g.PC_CONTENT && g.PC_CONTENT.guaranteeFinePrint;
+    var t = pageConfig().PC_CONTENT && pageConfig().PC_CONTENT.guaranteeFinePrint;
     return t && String(t).trim() ? String(t).trim() : "";
   }
 
@@ -233,22 +269,61 @@
       ctx.lead = { step: "name" };
       ctx.awaiting = null;
       ctx.offered = false;
-      return { text: (prefix ? prefix + "\n\n" : "") + "Happy to. What's your name?", quick: [] };
+      return bubbles(prefix ? [prefix, "What's your name?"] : ["What's your name?"], []);
     }
 
     function offerLead(text, quick) {
       ctx.offered = true;
-      return { text: text + "\n\nWant me to take your name and phone number so the team can give you an exact quote?", quick: quick || ["Yes, get my quote"] };
+      return { text: text, messages: [text], quick: quick || [] };
     }
 
     function defer(topicLabel) {
-      return offerLead("I don't have " + topicLabel + " in front of me, and I'd rather not guess. The team can tell you exactly, and your written quote covers the details.", ["Yes, get my quote"]);
+      return bubbles(["I don't have " + topicLabel + " written down, so I won't guess.", "Sean can cover it on the quote."], []);
+    }
+
+    function remember(raw, t) {
+      var found = [
+        [/\bf-?\s?450\b/i, "F-450"],
+        [/\bf-?\s?350\b/i, "F-350"],
+        [/\bf-?\s?250\b/i, "F-250"],
+        [/\bf-?\s?150\b/i, "F-150"],
+        [/\b2500\b/i, "2500"],
+        [/\b1500\b/i, "1500"],
+        [/\btacoma\b/i, "Tacoma"],
+        [/\bcivic\b/i, "Civic"],
+        [/\bsedan\b/i, "sedan"],
+        [/\bsuv\b/i, "SUV"],
+        [/\btesla\b/i, "Tesla"]
+      ];
+      for (var i = 0; i < found.length; i++) {
+        if (found[i][0].test(raw) || found[i][0].test(t)) { ctx.vehicle = found[i][1]; break; }
+      }
+      var long = String(raw).match(/\b((?:19|20)\d{2})\s+([A-Za-z0-9][\w.'-]*(?:\s+[A-Za-z0-9][\w.'-]*){0,4})/);
+      if (long) ctx.vehicle = (long[1] + " " + long[2]).replace(/[.!?]+$/, "").slice(0, 60);
+      if (/\bfront doors?\b/.test(t)) ctx.job = "front doors";
+      else if (asksWindshield(t)) ctx.job = (/\b(strip|eyebrow|visor)\b/.test(t) && !/\b(full|whole|entire)\b/.test(t)) ? "windshield strip" : "full windshield";
+      else if (/\b(whole car|full vehicle|all (the )?windows)\b/.test(t)) ctx.job = "full vehicle";
+    }
+
+    function windshieldReply(t) {
+      if (/\b(boat|marine|yacht|vessel|pontoon|cabin cruiser)\b/.test(t)) {
+        touch("windshield");
+        ctx.svc = "mar";
+        ctx.job = "boat windshield";
+        return bubbles(["We do boat windshields.", "I don't have a boat price listed. " + WS_UNLISTED], []);
+      }
+      touch("windshield");
+      ctx.svc = "auto";
+      ctx.job = ctx.job || "full windshield";
+      var copy = windshieldCopy(t + " " + norm(ctx.vehicle || ""), ctx.vehicle || "");
+      return bubbles(copy.split("\n\n"), []);
     }
 
     function leadResult(lead) {
       return {
-        text: "Thanks, " + lead.name + "! I've saved your request. The team will reach you at **" + lead.phone + "** with an exact quote and a time to measure.\nIn the meantime, anything else I can answer?",
-        quick: ["What tint is legal in Florida?", "How does a job work?"],
+        text: "Thanks, " + lead.name + ". We'll call **" + lead.phone + "** with a time to measure.",
+        messages: ["Thanks, " + lead.name + ".", "We'll call **" + lead.phone + "** with a time to measure."],
+        quick: [],
         lead: { name: lead.name, phone: lead.phone, interest: interest(), topics: topicNote() }
       };
     }
@@ -256,7 +331,7 @@
     function core(raw) {
       var t = norm(raw);
       var text = String(raw || "").trim();
-      if (!text) return { text: "Type a question, or tap one of the suggestions below.", quick: [] };
+      if (!text) return bubbles(["What are you looking to get tinted?"], []);
 
       // Update context from this message
       var s = svcOf(t);
@@ -267,7 +342,7 @@
         var ph = extractPhone(text);
         var sc0 = scores(t);
         var top0 = sc0[0];
-        if (top0 && top0.id === "no") { ctx.lead = null; return { text: "No problem, no pressure. Ask me anything else, or call " + PHONE + " whenever you're ready.", quick: [] }; }
+        if (top0 && top0.id === "no") { ctx.lead = null; return bubbles(["No worries.", "Call " + PHONE + " whenever you're ready."], []); }
         if (ctx.lead.step === "name") {
           if (ph) { ctx.lead.phone = ph; }
           var nm = extractName(text);
@@ -276,19 +351,23 @@
             ctx.lead.name = nm;
             if (ctx.lead.phone) { var L = ctx.lead; ctx.lead = null; ctx.leadsSaved++; return leadResult(L); }
             ctx.lead.step = "phone";
-            return { text: "Nice to meet you, " + ctx.lead.name + ". What's the best phone number to reach you?", quick: [] };
+            return bubbles(["Nice to meet you, " + ctx.lead.name + ".", "What's the best number to reach you?"], []);
           }
-          if (!looksQuestion) return { text: "Sorry, I didn't catch a name. What should we call you?", quick: [] };
-          // fallthrough: answer the question below, then re-prompt
+          if (!looksQuestion) return bubbles(["Sorry, I missed that.", "What should we call you?"], []);
         } else if (ctx.lead.step === "phone") {
           if (ph) { ctx.lead.phone = ph; var L2 = ctx.lead; ctx.lead = null; ctx.leadsSaved++; return leadResult(L2); }
-          if (!/\?/.test(text) && !(top0 && top0.s >= 4)) return { text: "I need a 10-digit phone number so the team can reach you, like (239) 555-0123. What's the best number?", quick: [] };
+          if (!/\?/.test(text) && !(top0 && top0.s >= 4)) return bubbles(["I need a 10-digit phone number, like (239) 555-0123.", "What's the best number?"], []);
         }
       }
+
+      remember(text, t);
 
       var sc = scores(t);
       var top = sc[0];
       var res = null;
+
+      // Windshield questions get a price and the quote form. Florida tint rules stay out.
+      if (asksWindshield(t)) return windshieldReply(t);
 
       // Awaiting vehicle details (auto price flow)
       if (ctx.awaiting === "vehicle" && !(top && top.s >= 5 && top.id !== "auto")) {
@@ -297,30 +376,35 @@
           ctx.vehicle = text.replace(/[.!]+$/, "").slice(0, 60);
           ctx.awaiting = "job";
           touch("vehicle: " + ctx.vehicle);
-          return { text: "Got it, " + ctx.vehicle + ". Which job are you thinking about?\n• Full vehicle\n• Front doors\n• Windshield strip\n• Old-tint removal\nNot sure is fine too.", quick: ["Full vehicle", "Front doors", "Windshield strip", "Remove old tint", "Not sure yet"] };
+          return bubbles(["Got it, the " + ctx.vehicle + ".", "What are you looking to get tinted?"], []);
         }
         ctx.awaiting = null;
       }
-      if (ctx.awaiting === "job" && /\b(full|all (the )?windows|everything|whole|front|doors?|windshield|strip|remov\w+|old tint|not sure|unsure|don'?t know|help me|recommend)\b/.test(t) && !(top && top.s >= 6 && top.id !== "removal")) {
-        var job = /full|all|everything|whole/.test(t) ? "full vehicle" : /front|door/.test(t) ? "front doors" : /windshield|strip/.test(t) ? "windshield strip" : /remov|old tint/.test(t) ? "old-tint removal" : "not sure yet";
+      if (ctx.awaiting === "job" && /\b(windshield|strip|eyebrow|visor)\b/.test(t) && !(top && top.s >= 6 && top.id !== "removal")) {
+        ctx.awaiting = null;
+        return windshieldReply("windshield " + (ctx.vehicle || "") + " " + t);
+      }
+      if (ctx.awaiting === "job" && /\b(full|all (the )?windows|everything|whole|front|doors?|remov\w+|old tint|not sure|unsure|don'?t know|help me|recommend)\b/.test(t) && !(top && top.s >= 6 && top.id !== "removal")) {
+        var job = /full|all|everything|whole/.test(t) ? "full vehicle" : /front|door/.test(t) ? "front doors" : /remov|old tint/.test(t) ? "old-tint removal" : "not sure yet";
         ctx.job = job; ctx.awaiting = null; touch("job: " + job);
-        var pre = job === "not sure yet" ? "No problem, the team will help you pick." : "Good choice: **" + job + "**.";
-        return offerLead(pre + " We price automotive jobs up front by vehicle size, and I don't want to guess a number. The exact quote is free.", ["Yes, get my quote"]);
+        var named = ctx.vehicle ? " on the " + ctx.vehicle : "";
+        var pre = job === "not sure yet" ? "No problem, we'll sort the windows when we see it." : job.charAt(0).toUpperCase() + job.slice(1) + named + ".";
+        return bubbles([pre, "We price that up front by vehicle size, so I won't throw out a number. " + WS_UNLISTED], []);
       }
 
       // Short yes/no handling
       if (top && top.id === "yes" && (ctx.offered || ctx.awaiting)) {
         if (ctx.offered) return startLead();
       }
-      if (top && top.id === "no" && ctx.offered) { ctx.offered = false; return { text: "No problem. Ask me anything else about tint and film, or call " + PHONE + " anytime.", quick: [] }; }
-      if (top && top.id === "yes" && !ctx.offered) return { text: "Sure! What would you like to know? You can tap a question below.", quick: SUGGESTED_QUESTIONS.slice(0, 3) };
-      if (top && top.id === "no") return { text: "No problem. Ask me anything else about tint and film, or call " + PHONE + " anytime.", quick: [] };
+      if (top && top.id === "no" && ctx.offered) { ctx.offered = false; return bubbles(["No worries.", "What are you looking to get tinted?"], []); }
+      if (top && top.id === "yes" && !ctx.offered) return bubbles(["Sure.", "What are you looking to get tinted?"], []);
+      if (top && top.id === "no") return bubbles(["No worries.", "What are you looking to get tinted?"], []);
 
       // Explicit quote/callback words, also "get my quote" chips
       if (/\b(get my (exact )?quote|yes,? get my quote|get a quote|exact quote|free quote)\b/.test(t) || (top && top.id === "callback" && top.s >= 4 && !(top.id === "price"))) {
         // user wants a quote/callback/appointment
         var want = /\b(book|schedule|appointment|come out|come by|send someone|measure)\b/.test(t) ? "Great, let's get you on the list. The team replies with next steps and a time to measure." : "";
-        if (ctx.svc === "auto" && !ctx.vehicle) { ctx.awaiting = "vehicle"; return { text: (want ? want + "\n\n" : "") + "What are you driving (year, make, model)? Then I'll grab your name and number.", quick: [] }; }
+        if (ctx.svc === "auto" && !ctx.vehicle) { ctx.awaiting = "vehicle"; return bubbles([(want || "Sure, let's get you a quote."), "What are you driving (year, make, model)?"], []); }
         return startLead(want);
       }
 
@@ -338,14 +422,18 @@
 
       // Single intent
       switch (primary) {
-        case "greet": return { text: KB.greet, quick: SUGGESTED_QUESTIONS.slice(0, 3) };
-        case "thanks": return { text: "You're welcome! Anything else I can answer?", quick: [] };
-        case "bye": return { text: "Thanks for stopping by! Call " + PHONE + " anytime, or leave your name and number and the team will reach out.", quick: ["Get my exact quote"] };
-        case "whoareyou": return { text: "I'm PerformCore's AI helper. I answer from PerformCore's website info and Florida's tint rules, and I'll connect you with the team for anything I can't answer exactly, like firm prices.", quick: [] };
+        case "greet": return bubbles(greetParts(), []);
+        case "thanks": return { text: "You got it. Anything else?", quick: [] };
+        case "bye": return { text: "Sounds good. Call " + PHONE + " anytime, or leave your name and number and we'll reach out.", quick: ["Get my exact quote"] };
+        case "whoareyou":
+          if (/\b(bot|robot|chatgpt|machine|real person|real human|human)\b/.test(t) || /\bai\b|\ba\.i\.?\b/.test(t) || /\btalking to\b/.test(t) || /\bare you real\b|\byou real\b/.test(t)) {
+            return { text: "I'm PerformCore's virtual assistant. If you want Sean to follow up personally, use the free quote form and he'll take it from there.", quick: ["Get my free quote"] };
+          }
+          return { text: "I'm " + personaName() + ". I handle questions for the PerformCore team.", quick: [] };
         case "contact": touch("contact"); return offerLead(KB.contact.replace(" Or give me your name and number here and the team will reach out.", ""), ["Yes, get my quote"]);
         case "services": touch("services"); return { text: KB.about + "\n\nThree divisions: **Residential** (homes and new construction), **Commercial** (offices, gyms, plazas) and **Automotive** (cars, trucks and SUVs).", quick: ["How much to tint my car?", "Can you do my office or storefront?"] };
         case "price": return priceAnswer();
-        case "law": touch("florida law"); ctx.svc = ctx.svc || "auto"; res = lawAnswer(t, text); return { text: res, quick: ["Get my exact quote"] };
+        case "law": touch("florida law"); ctx.svc = ctx.svc || "auto"; res = lawAnswer(t, text); return bubbles(ctx.vehicle ? [res + " That's for the " + ctx.vehicle + "."] : [res, "What are you driving?"], []);
         case "heat":
           touch("heat");
           if (ctx.svc === "auto" && SVC.auto.test(t) && !SVC.res.test(t)) return offerLead(KB.heat_auto + "\n\nJobs we do: full vehicle, front doors, windshield strips and old-tint removal.", ["Yes, get my quote"]);
@@ -374,7 +462,12 @@
       }
 
       // Service-only mentions
-      if (s === "auto" || (ctx.svc === "auto" && SVC.auto.test(t))) { touch("automotive"); return offerLead(KB.auto, ["How much to tint my car?", "What tint is legal in Florida?"].slice(0, 1).concat(["Yes, get my quote"])); }
+      if (s === "auto" || (ctx.svc === "auto" && SVC.auto.test(t))) {
+        touch("automotive");
+        if (ctx.job && ctx.job !== "full windshield") return priceAnswer();
+        if (ctx.vehicle) return bubbles(["Got the " + ctx.vehicle + ".", "What are you looking to get tinted?"], []);
+        return bubbles(["Yep, we do cars, trucks and SUVs.", "What are you looking to get tinted?"], []);
+      }
       if (s === "res") { touch("residential"); return offerLead(KB.res, ["Will film really cool my house?", "Yes, get my quote"]); }
       if (s === "com") { touch("commercial"); return offerLead(KB.com, ["Yes, get my quote"]); }
       if (s === "mar") { touch("marine"); return offerLead(KB.mar, ["Yes, get my quote"]); }
@@ -389,24 +482,28 @@
 
       // Fallback
       touch("other question");
-      return offerLead("Good question. I don't have that in front of me, and I'd rather not guess. The team can answer it exactly.", ["Yes, get my quote"]);
+      return bubbles(["Good question. I don't have that one, so I won't guess.", "Sean can answer it on the quote."], []);
     }
 
     function priceAnswer() {
       touch("pricing");
       if (ctx.svc === "auto") {
+        if (ctx.vehicle) {
+          var bit = ctx.job ? ctx.job + " on the " + ctx.vehicle : "the " + ctx.vehicle;
+          return bubbles([bit.charAt(0).toUpperCase() + bit.slice(1) + ". We price cars up front by vehicle size, so I don't have a flat number for that.", WS_UNLISTED], []);
+        }
         ctx.awaiting = "vehicle";
-        return { text: "For cars, trucks and SUVs we **price up front by vehicle size**, so the number depends on what you drive and what you want done: full vehicle, front doors, a windshield strip, or old-tint removal.\nI won't throw out a made-up number. The exact quote is free. What are you driving (year, make, model)?", quick: [] };
+        return bubbles(["We price cars up front by vehicle size, so it depends what you drive.", "What are you driving (year, make, model)?", WS_UNLISTED], []);
       }
       if (ctx.svc === "res") {
-        return offerLead("For homes and new construction, film is **priced per square foot by the film you pick**, after we measure on site. You see every window, film and square foot on a written quote before we start.\nI can't give a per-foot number without knowing the glass and film.", ["Yes, get my quote"]);
+        return offerLead("For homes and new construction, film is **priced per square foot by the film you pick**, after we measure on site. You see every window, film and square foot on a written quote before we start.\nI can't give a per-foot number without knowing the glass and film. " + WS_UNLISTED, ["Yes, get my quote"]);
       }
       if (ctx.svc === "com") {
-        return offerLead("For buildings, you get a **written quote priced per square foot by film type**, with every window, film and square foot listed before we start.\nI can't give a number without knowing the glass and film.", ["Yes, get my quote"]);
+        return offerLead("For buildings, you get a **written quote priced per square foot by film type**, with every window, film and square foot listed before we start.\nI can't give a number without knowing the glass and film. " + WS_UNLISTED, ["Yes, get my quote"]);
       }
       if (ctx.svc === "mar") { touch("marine"); return offerLead(KB.mar, ["Yes, get my quote"]); }
       ctx.awaiting = "svcpick";
-      return { text: "Happy to help. Pricing depends on the job: cars and trucks are priced up front by vehicle size, and homes and buildings are priced per square foot by film type. I don't want to guess a number, and quotes are free.\nWhat's it for?", quick: ["My car or truck", "My home", "My business"] };
+      return bubbles(["Cars are priced up front by vehicle size. Homes and buildings are per square foot.", "What's it for, a car, a house, or a business?"], []);
     }
 
     function handle(raw) {
@@ -421,7 +518,7 @@
 
     return {
       handle: function (x) { return handle(x); },
-      greeting: function () { return { text: KB.greet, quick: SUGGESTED_QUESTIONS.slice() }; },
+      greeting: function () { return bubbles(greetParts(), []); },
       state: ctx
     };
   }
@@ -434,5 +531,5 @@
     "Do you come to Cape Coral, and how does it work?"
   ];
 
-  return { create: create, SUGGESTED_QUESTIONS: SUGGESTED_QUESTIONS, PHONE: PHONE, EMAIL: EMAIL, _norm: norm, _extractPhone: extractPhone, _extractName: extractName };
+  return { create: create, SUGGESTED_QUESTIONS: SUGGESTED_QUESTIONS, PHONE: PHONE, EMAIL: EMAIL, personaName: personaName, _norm: norm, _extractPhone: extractPhone, _extractName: extractName };
 });

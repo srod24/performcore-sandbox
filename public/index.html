@@ -50,6 +50,8 @@ window.PC_PHOTOS = {
 /* TODO(Sean): the only place reviews and the guarantee fine print are filled in.
    Leave the fine print blank and reviews empty until the real copy exists.
    The headline "Guaranteed, or we redo it free." stays either way. */
+/* The only place to rename the chat. Visitors see "{name} from PerformCore". */
+window.PC_CHAT = { name: "Alex" };
 window.PC_CONTENT = {
   guaranteeFinePrint: "",
   reviews: [
@@ -129,7 +131,15 @@ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(1
 .chatband .pc-helper{padding:0 14px;background:transparent}
 .pc-card{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid #3a443d;border-radius:0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));box-shadow:none;position:relative}
 .pc-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--green) 0 40%,transparent 40%)}
-.pc-title{text-transform:uppercase;letter-spacing:-.3px}
+.pc-title{text-transform:none;letter-spacing:-.2px;font-size:1.15rem;margin:0}
+.pc-launch{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:14px;width:100%;max-width:760px;margin:0 auto;padding:14px 16px;background:var(--panel);color:#fff;border:1px solid #3a443d;border-left:4px solid var(--green);cursor:pointer;text-align:left;font:inherit;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.pc-launch-text{display:flex;flex-direction:column;gap:3px}
+.pc-launch-text strong{font:800 16px/1.2 var(--font-heading);color:#fff}
+.pc-launch-text span{font:600 14px/1.3 var(--font-body);color:var(--stone)}
+.pc-ava{flex:none;width:46px;height:46px;display:block}
+.pc-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.pc-head .pc-sub{margin:2px 0 0}
+.pc-close{margin-left:auto;width:40px;height:40px;border:0;background:transparent;color:#fff;font:700 26px/1 var(--font-body);cursor:pointer}
 .pc-chip{border-radius:0;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
 .pc-input{border-radius:0}.pc-iconbtn{border-radius:0}
 
@@ -312,14 +322,23 @@ footer a{color:#e3e8e4}
   </div>
 </section>
 
-<!-- 6. AI CHAT near the top -->
-<section class="chatband" id="ask" aria-label="Ask a question">
-  <div class="pc-helper" id="pc-helper" >
-    <div class="pc-card" id="pc-card">
-      <span class="pc-badge"><i></i>PerformCore AI helper</span>
-      <h2 class="pc-title" id="pc-title">Need a quick answer?</h2>
-      <p class="pc-sub">Ask about price, Florida tint law, or how a job works. Instant answers, no email needed.</p>
-      <div class="pc-log" id="pc-log" role="log" aria-live="polite" aria-label="Chat with the PerformCore helper"></div>
+<!-- Chat. Closed until the visitor taps the launcher. Name comes from window.PC_CHAT. -->
+<section class="chatband" id="ask" aria-label="Need a quick answer?">
+  <div class="pc-helper" id="pc-helper">
+    <button type="button" class="pc-launch" id="pc-launch" aria-expanded="false" aria-controls="pc-card">
+      <svg class="pc-ava" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#4CAF50"/><circle cx="17" cy="20" r="2.3" fill="#06170a"/><circle cx="31" cy="20" r="2.3" fill="#06170a"/><path d="M16 29c2.2 3 5 4.4 8 4.4s5.8-1.4 8-4.4" fill="none" stroke="#06170a" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="pc-launch-text"><strong id="pc-launch-name">Alex from PerformCore</strong><span>Need a quick answer?</span></span>
+    </button>
+    <div class="pc-card" id="pc-card" hidden>
+      <div class="pc-head">
+        <svg class="pc-ava" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#4CAF50"/><circle cx="17" cy="20" r="2.3" fill="#06170a"/><circle cx="31" cy="20" r="2.3" fill="#06170a"/><path d="M16 29c2.2 3 5 4.4 8 4.4s5.8-1.4 8-4.4" fill="none" stroke="#06170a" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <div>
+          <h2 class="pc-title" id="pc-title">Alex from PerformCore</h2>
+          <p class="pc-sub" id="pc-sub">Need a quick answer? Ask me about a job.</p>
+        </div>
+        <button type="button" class="pc-close" id="pc-close" aria-label="Close chat">&times;</button>
+      </div>
+      <div class="pc-log" id="pc-log" role="log" aria-live="polite" aria-label="Chat with Alex from PerformCore"></div>
       <div class="pc-chips" id="pc-chips"></div>
       <form class="pc-form" id="pc-form" autocomplete="off">
         <button type="button" class="pc-iconbtn" id="pc-mic" hidden aria-label="Ask by voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -327,10 +346,13 @@ footer a{color:#e3e8e4}
         <button type="button" class="pc-iconbtn" id="pc-spk" hidden aria-label="Read answers out loud" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
         <button type="submit" class="pc-iconbtn pc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
-      <div class="pc-foot"><span>Answers come from PerformCore's site info and Florida's tint rules.</span></div>
     </div>
   </div>
 </section>
+<button type="button" class="pc-pill" id="pc-pill">
+  <svg class="pc-ava" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#4CAF50"/><circle cx="17" cy="20" r="2.3" fill="#06170a"/><circle cx="31" cy="20" r="2.3" fill="#06170a"/><path d="M16 29c2.2 3 5 4.4 8 4.4s5.8-1.4 8-4.4" fill="none" stroke="#06170a" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <span id="pc-pill-label">Need a quick answer?</span>
+</button>
 
 
 
