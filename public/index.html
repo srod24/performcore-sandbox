@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<meta name="description" content="PerformCore installs window film and tint in Naples, Florida. Auto, home, commercial, and marine. Serving Collier and Lee counties. Free exact written quote.">
+<link rel="canonical" href="https://performcoregroup.com/">
 <meta name="theme-color" content="#1E1E1E">
-<title>PerformCore | Window Tint in Naples, guaranteed (sandbox draft)</title>
+<title>PerformCore | Window Tint in Naples, guaranteed</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;600;800&display=swap">
 <link rel="preload" as="image" href="photos/hero-ferry.jpg" fetchpriority="high">
 <link rel="stylesheet" href="concierge.css">
-<script src="demo-api.js"></script>
 
 <!-- =====================================================================
   PHOTO & VIDEO SLOTS: swap a placeholder for a real file with ONE line.
@@ -41,7 +42,21 @@ window.PC_PHOTOS = {
   svcCommercial: "photos/work-commercial-office.jpg",  // thumbnail in the Commercial service row (same file as work4)
   svcMarine:     "photos/ferry-keywest-film.jpg",      // thumbnail in the Marine service row: Sean tinting the Key West Express ferry (C5404 2.75s)
   ferry1:        "photos/ferry-keywest-film.jpg",      // gallery: Sean holding film at a ferry window (C5404 2.75s)
-  ferry2:        "photos/ferry-sean-squeegee.jpg"      // gallery: Sean squeegeeing the bottom of a ferry window (C5471 15.14s)
+  ferry2:        "photos/ferry-sean-squeegee.jpg",     // gallery: Sean squeegeeing the bottom of a ferry window (C5471 15.14s)
+  home:        ""                                // TODO(Sean): home-job photo, e.g. "photos/work-home.jpg". Leave "" to hide the home photo slot.
+};
+</script>
+<script>
+/* TODO(Sean): the only place reviews and the guarantee fine print are filled in.
+   Leave the fine print blank and reviews empty until the real copy exists.
+   The headline "Guaranteed, or we redo it free." stays either way. */
+window.PC_CONTENT = {
+  guaranteeFinePrint: "",
+  reviews: [
+    // { name: "First name and last initial", place: "Naples", stars: 5, text: "Paste one real Google review." },
+    // { name: "", place: "", stars: 5, text: "" },
+    // { name: "", place: "", stars: 5, text: "" }
+  ]
 };
 </script>
 
@@ -76,9 +91,6 @@ clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(1
 .cta-strip .cta-say{margin:0 0 12px;font:800 15px/1.3 var(--font-heading);color:#fff;text-transform:uppercase;letter-spacing:.02em}
 .cta-strip .trust-line{margin-top:10px;font-size:12.5px}
 
-/* Sandbox banner + header */
-.sandbox{background:#151815;color:#c9d2cb;font:700 11.5px/1.35 var(--font-body);padding:6px 14px;padding-top:max(6px,env(safe-area-inset-top));text-align:center;border-bottom:1px solid var(--line);letter-spacing:.03em}
-.sandbox a{color:var(--green-hi);text-decoration:underline;white-space:nowrap}
 .topbar{position:sticky;top:0;z-index:40;background:rgba(12,13,12,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
 .logo{display:flex;align-items:center;gap:9px;font:800 20px/1 var(--font-heading);letter-spacing:-.4px;color:#fff;text-decoration:none}
@@ -160,6 +172,7 @@ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(1
 .pas p{margin:0;color:var(--stone);font-size:15.5px}
 .guarantee{background:var(--green);color:#06170a;padding:18px 18px;margin-top:6px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .guarantee h3{font-size:1.2rem;line-height:1.15;text-transform:uppercase;margin-bottom:4px}.guarantee p{margin:0;font-weight:600}
+.guarantee .fine{margin:8px 0 0;font-size:13.5px;font-weight:650;line-height:1.45}
 
 /* Ferry clip: portrait phone footage (9:16), centered, shown between the gallery and the services */
 .ferry-vid .ph.fv{aspect-ratio:9/16;width:min(100%,340px);margin:14px auto 0}
@@ -198,9 +211,6 @@ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(1
 .rcard:before{content:"\201C";position:absolute;right:14px;top:2px;font:800 60px/1 Georgia,serif;color:#2b3a2f}
 .stars{color:#ffc93c;letter-spacing:2px;font-size:16px}
 .rcard p{margin:6px 0 10px;font-size:15.5px;color:#eef2ef}.rcard small{color:var(--stone);font-weight:700}
-.sample{display:inline-block;background:#ffc93c;color:#1a1400;padding:3px 8px;font:800 10px/1 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-.sample-note{margin:14px 0 0;font:600 12.5px/1.4 var(--font-body);color:#c9d2cb;text-align:center}
-
 /* Quote form: light card for max readability */
 .quote-grid{display:grid;gap:18px}
 .qform{background:#fff;color:var(--charcoal);padding:20px 18px;display:grid;gap:12px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
@@ -213,7 +223,7 @@ clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(1
 .qerr{color:#b3261e;font:700 14px var(--font-body);min-height:18px;margin:0}
 .qdone{background:#fff;color:var(--charcoal);padding:24px 20px;text-align:center}
 .qdone h3{font-size:1.4rem;margin-bottom:6px}.qdone p{margin:0 0 14px;color:#3d4540}
-.demo-note{margin:12px 0 0;font:600 12px/1.4 var(--font-body);color:#a9b5ac}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 footer{background:#080908;color:#a9b5ac;padding:28px 0 120px;font-size:14px}
 footer a{color:#e3e8e4}
@@ -258,7 +268,6 @@ footer a{color:#e3e8e4}
   .hero .btns{gap:8px}
   .trust-line{margin-top:8px}
   .badge{margin-bottom:6px}
-  .sandbox{font-size:11px}
   /* compact chat */
   .chatband{padding-bottom:26px}
   .pc-card{padding:16px 14px 12px}
@@ -275,7 +284,6 @@ footer a{color:#e3e8e4}
 
 </head>
 <body>
-<div class="sandbox">SANDBOX DRAFT: nothing here is sent to anyone. Real photos from PerformCore jobs. Reviews are samples. <a href="leads.html">Demo leads (<span id="pc-lead-count">0</span>)</a></div>
 
 <header class="topbar">
   <div class="wrap">
@@ -319,7 +327,7 @@ footer a{color:#e3e8e4}
         <button type="button" class="pc-iconbtn" id="pc-spk" hidden aria-label="Read answers out loud" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
         <button type="submit" class="pc-iconbtn pc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
-      <div class="pc-foot"><span>Demo: answers come from PerformCore's site info and Florida's tint rules.</span><a href="leads.html">Leads captured (demo)</a></div>
+      <div class="pc-foot"><span>Answers come from PerformCore's site info and Florida's tint rules.</span></div>
     </div>
   </div>
 </section>
@@ -409,6 +417,7 @@ footer a{color:#e3e8e4}
     <div class="guarantee">
       <h3>Guaranteed, or we redo it free.</h3>
       <p>The most thorough window tint in Naples.</p>
+      <p class="fine" id="guarantee-fine" hidden></p>
     </div>
     <div class="cta-strip">
       <p class="cta-say">Get it done right the first time.</p>
@@ -432,6 +441,7 @@ footer a{color:#e3e8e4}
       <figure class="wtile"><div class="ph" data-slot="lamboHero" data-alt="Sean squeegeeing window film onto a baby-blue Lamborghini Huracan in the shop"><b>LAMBO HERO</b></div><figcaption>Auto</figcaption></figure>
       <figure class="wtile"><div class="ph" data-slot="ferry1" data-alt="Sean holding window film up to a Key West Express ferry window"><b>FERRY</b></div><figcaption>Tinting the Key West Express ferry</figcaption></figure>
       <figure class="wtile"><div class="ph" data-slot="ferry2" data-alt="Sean squeegeeing window film along the bottom of a Key West Express ferry window"><b>FERRY</b></div><figcaption>Tinting the Key West Express ferry</figcaption></figure>
+      <figure class="wtile" id="home-photo" hidden><div class="ph" data-slot="home" data-alt="Home window film installation"><b>HOME</b></div><figcaption>Home</figcaption></figure>
     </div>
     <div class="cta-strip">
       <p class="cta-say">Want this finish on your car, building or boat?</p>
@@ -462,7 +472,7 @@ footer a{color:#e3e8e4}
     <h2 class="big" id="sH">Cars, homes, businesses and boats.</h2>
     <div class="svc">
       <a href="#quote" data-service="Automotive"><span class="ph svc-ph" data-slot="svcAuto" data-alt="Black Jeep Grand Wagoneer with dark tinted windows"></span><div><h3>Auto</h3><p>Full vehicle, front doors, windshield strips, old-tint removal. Priced up front by vehicle size.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
-      <a href="#quote" data-service="Residential"><span class="svc-num" aria-hidden="true"></span><div><h3>Home</h3><p>Homes and new construction. Measured on site, priced per square foot by the film you pick.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a href="#quote" data-service="Residential"><span class="svc-num" id="home-svc-num" aria-hidden="true"></span><span class="ph svc-ph" id="home-svc-ph" data-slot="homeSvc" data-alt="Home window film installation" hidden></span><div><h3>Home</h3><p>Homes and new construction. Measured on site, priced per square foot by the film you pick.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
       <a href="#quote" data-service="Commercial"><span class="ph svc-ph" data-slot="svcCommercial" data-alt="Two-story commercial office building with dark tinted window bands"></span><div><h3>Commercial</h3><p>Offices, gyms and plazas. Less heat and glare, scheduled around your hours.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
       <a href="#quote" data-service="Marine"><span class="ph svc-ph" data-slot="svcMarine" data-alt="Sean holding window film up to a Key West Express ferry window"></span><div><h3>Marine</h3><p>Boat windshields and cabin glass. Free exact written quote.</p></div><span class="go" aria-hidden="true">&rarr;</span></a>
     </div>
@@ -493,19 +503,12 @@ footer a{color:#e3e8e4}
   </div>
 </section>
 
-<!-- REVIEWS: SAMPLE ONLY -->
-<!-- SAMPLE REVIEWS BELOW ARE PLACEHOLDERS WRITTEN FOR LAYOUT. They are NOT real customers.
-     Replace each card with a real Google review (name, stars, text) before this page is shown to the public. -->
-<section class="sec" aria-labelledby="rH">
+<!-- Reviews stay hidden until window.PC_CONTENT.reviews has real Google reviews. -->
+<section class="sec" id="reviews" hidden aria-labelledby="rH">
   <div class="wrap">
     <p class="kicker">What customers say</p>
     <h2 class="big" id="rH">Neighbors who stopped sweating.</h2>
-    <div class="rev">
-      <div class="rcard"><span class="sample">Sample</span><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample review text. Showed up on time, explained every step and the edges came out clean. The car is so much cooler."</p><small>Sample name, Naples</small></div>
-      <div class="rcard"><span class="sample">Sample</span><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample review text. Our living room used to bake in the afternoon. The written quote showed every window up front."</p><small>Sample name, Bonita Springs</small></div>
-      <div class="rcard"><span class="sample">Sample</span><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample review text. Scheduled around our business hours and cleaned up after. Easy to deal with."</p><small>Sample name, Fort Myers</small></div>
-    </div>
-    <p class="sample-note">Sample reviews, replace with real Google reviews before launch.</p>
+    <div class="rev" id="review-cards"></div>
     <div class="cta-strip">
       <p class="cta-say">Ready for your free quote?</p>
       <div class="btns"><a class="btn btn-call" href="tel:+12392969853">Call (239) 296-9853</a><a class="btn btn-quote" href="#quote">Get my free quote</a></div>
@@ -532,6 +535,7 @@ footer a{color:#e3e8e4}
           <div><label for="q-what">Vehicle or property (optional)</label><input id="q-what" type="text" maxlength="200" placeholder="Year, make and model, address, or boat"></div>
           <div><label for="q-svc">Service</label>
             <select id="q-svc"><option value="">Choose one</option><option>Automotive</option><option>Residential</option><option>Commercial</option><option>Marine</option><option>Not sure / a mix</option></select></div>
+          <div class="hp" aria-hidden="true"><label for="q-website">Website</label><input id="q-website" type="text" tabindex="-1" autocomplete="off"></div>
           <p class="qerr" id="q-err" role="alert"></p>
           <button class="btn btn-call" type="submit" id="q-btn">Get my free quote</button>
           <p class="qnote">No email needed. Free exact quote, no obligation.</p>
@@ -539,9 +543,9 @@ footer a{color:#e3e8e4}
         <div class="qdone" id="qdone" hidden tabindex="-1">
           <h3>Got it, thank you!</h3>
           <p>The team will call you with your exact quote and a time to measure.</p>
+          <p id="qdone-ref" hidden></p>
           <a class="btn btn-call" href="tel:+12392969853">Need us sooner? Call (239) 296-9853</a>
         </div>
-        <p class="demo-note">Sandbox: this form only saves to the demo leads list. Nothing is emailed or sent.</p>
       </div>
     </div>
   </div>
@@ -552,8 +556,7 @@ footer a{color:#e3e8e4}
   <div class="wrap">
     <strong style="color:#fff;font-family:var(--font-heading)">PerformCore</strong><br>
     Window tint and film. Naples, Florida. Serving Collier and Lee County.<br>
-    <a href="tel:+12392969853">(239) 296-9853</a> &middot; <a href="mailto:hello@performcoregroup.com">hello@performcoregroup.com</a><br>
-    <span style="font-size:12px">Sandbox draft for review. Not the live performcoregroup.com site.</span>
+    <a href="tel:+12392969853">(239) 296-9853</a> &middot; <a href="mailto:hello@performcoregroup.com">hello@performcoregroup.com</a>
   </div>
 </footer>
 
@@ -565,6 +568,7 @@ footer a{color:#e3e8e4}
 
 
 <script src="bot.js"></script>
+<script src="lead.js"></script>
 <script src="concierge.js"></script>
 <script>
 /* Photo/video slot swapper: fills a placeholder when window.PC_PHOTOS has a path for it. */
@@ -572,7 +576,14 @@ footer a{color:#e3e8e4}
   var P = window.PC_PHOTOS || {};
   document.querySelectorAll("[data-slot]").forEach(function (slot) {
     var key = slot.getAttribute("data-slot"), src = P[key];
+    if (key === "home" || key === "homeSvc") src = P.home;
     if (!src) return;
+    if (key === "home") { var tile = document.getElementById("home-photo"); if (tile) tile.hidden = false; }
+    if (key === "homeSvc") {
+      slot.hidden = false;
+      var num = document.getElementById("home-svc-num");
+      if (num) num.hidden = true;
+    }
     var el;
     var isFerry = key === "ferryVideo";
     if (key === "video" || isFerry) {
@@ -602,7 +613,6 @@ footer a{color:#e3e8e4}
     a.addEventListener("click", function () { document.getElementById("q-svc").value = a.getAttribute("data-service"); });
   });
 
-  // Quote form -> demo leads store only
   var f = document.getElementById("qform"), err = document.getElementById("q-err"), done = document.getElementById("qdone");
   f.addEventListener("submit", function (e) {
     e.preventDefault(); err.textContent = "";
@@ -612,13 +622,51 @@ footer a{color:#e3e8e4}
     if (digits.length !== 10) { err.textContent = "Please add a 10-digit phone number."; document.getElementById("q-phone").focus(); return; }
     var btn = document.getElementById("q-btn"); btn.disabled = true; btn.textContent = "Sending…";
     var pretty = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
-    fetch("api/quote-demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-      name: name, phone: pretty, service: document.getElementById("q-svc").value || "Not specified",
-      property: document.getElementById("q-what").value.trim(), details: "Landing page quote form (demo)" }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw 0; f.hidden = true; done.hidden = false; done.focus(); })
-      .catch(function () { err.textContent = "Couldn't save that just now. Please call (239) 296-9853."; btn.disabled = false; btn.textContent = "Get my free quote"; });
+    window.PCLead.submit({
+      name: name, phone: pretty, service: document.getElementById("q-svc").value || "Not sure",
+      property: document.getElementById("q-what").value.trim(), source: "Website quote form",
+      page: location.href.slice(0, 300), website: document.getElementById("q-website").value
+    }).then(function (j) {
+      f.hidden = true; done.hidden = false;
+      if (j && j.ref) { var ref = document.getElementById("qdone-ref"); ref.hidden = false; ref.textContent = "Reference " + j.ref; }
+      done.focus();
+    }).catch(function (ex) {
+      var msg = ex && ex.message;
+      var safe = msg && msg.length < 180 && !/no-api|fetch|json|network/i.test(msg);
+      err.textContent = safe ? msg : "Couldn't send that just now. Please call (239) 296-9853.";
+      btn.disabled = false; btn.textContent = "Get my free quote";
+    });
   });
+})();
+</script>
+<script>
+/* Show Sean's guarantee fine print, real reviews, and the home-job photo only after they are filled in at the top of this file. */
+(function () {
+  var C = window.PC_CONTENT || {};
+  var fine = String(C.guaranteeFinePrint || "").trim();
+  var fineEl = document.getElementById("guarantee-fine");
+  if (fine && fineEl) { fineEl.hidden = false; fineEl.textContent = fine; }
+  var reviews = Array.isArray(C.reviews) ? C.reviews.filter(function (r) { return r && String(r.text || "").trim() && String(r.name || "").trim(); }) : [];
+  var sec = document.getElementById("reviews");
+  var box = document.getElementById("review-cards");
+  if (reviews.length && sec && box) {
+    reviews.forEach(function (r) {
+      var card = document.createElement("div");
+      card.className = "rcard";
+      var stars = Math.max(1, Math.min(5, parseInt(r.stars, 10) || 5));
+      var star = document.createElement("div");
+      star.className = "stars";
+      star.setAttribute("aria-label", stars + " stars");
+      star.textContent = "\u2605".repeat(stars);
+      var p = document.createElement("p");
+      p.textContent = String(r.text);
+      var small = document.createElement("small");
+      small.textContent = r.place ? (String(r.name) + ", " + String(r.place)) : String(r.name);
+      card.appendChild(star); card.appendChild(p); card.appendChild(small);
+      box.appendChild(card);
+    });
+    sec.hidden = false;
+  }
 })();
 </script>
 <script>

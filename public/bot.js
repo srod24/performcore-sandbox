@@ -1,4 +1,4 @@
-/* PerformCore demo helper: rule-based retrieval bot over a small knowledge base.
+/* PerformCore helper: rule-based retrieval bot over a small knowledge base.
    Every fact below comes from performcoregroup.com (live site, checked 2026-12-03)
    or from Florida Statutes 316.2952-316.2955 (window tint law).
    NO prices exist on the site, so the bot never quotes one.
@@ -201,6 +201,12 @@
     return s.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
   }
 
+  function guaranteeFinePrint() {
+    var g = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : {});
+    var t = g.PC_CONTENT && g.PC_CONTENT.guaranteeFinePrint;
+    return t && String(t).trim() ? String(t).trim() : "";
+  }
+
   // ---------- The bot ----------
   function create() {
     var ctx = {
@@ -307,7 +313,7 @@
         if (ctx.offered) return startLead();
       }
       if (top && top.id === "no" && ctx.offered) { ctx.offered = false; return { text: "No problem. Ask me anything else about tint and film, or call " + PHONE + " anytime.", quick: [] }; }
-      if (top && top.id === "yes" && !ctx.offered) return { text: "Sure! What would you like to know? You can tap a question below.", quick: DEMO_QUESTIONS.slice(0, 3) };
+      if (top && top.id === "yes" && !ctx.offered) return { text: "Sure! What would you like to know? You can tap a question below.", quick: SUGGESTED_QUESTIONS.slice(0, 3) };
       if (top && top.id === "no") return { text: "No problem. Ask me anything else about tint and film, or call " + PHONE + " anytime.", quick: [] };
 
       // Explicit quote/callback words, also "get my quote" chips
@@ -332,10 +338,10 @@
 
       // Single intent
       switch (primary) {
-        case "greet": return { text: KB.greet, quick: DEMO_QUESTIONS.slice(0, 3) };
+        case "greet": return { text: KB.greet, quick: SUGGESTED_QUESTIONS.slice(0, 3) };
         case "thanks": return { text: "You're welcome! Anything else I can answer?", quick: [] };
         case "bye": return { text: "Thanks for stopping by! Call " + PHONE + " anytime, or leave your name and number and the team will reach out.", quick: ["Get my exact quote"] };
-        case "whoareyou": return { text: "I'm PerformCore's AI helper (this is a demo). I answer from PerformCore's website info and Florida's tint rules, and I'll connect you with the team for anything I can't answer exactly, like firm prices.", quick: [] };
+        case "whoareyou": return { text: "I'm PerformCore's AI helper. I answer from PerformCore's website info and Florida's tint rules, and I'll connect you with the team for anything I can't answer exactly, like firm prices.", quick: [] };
         case "contact": touch("contact"); return offerLead(KB.contact.replace(" Or give me your name and number here and the team will reach out.", ""), ["Yes, get my quote"]);
         case "services": touch("services"); return { text: KB.about + "\n\nThree divisions: **Residential** (homes and new construction), **Commercial** (offices, gyms, plazas) and **Automotive** (cars, trucks and SUVs).", quick: ["How much to tint my car?", "Can you do my office or storefront?"] };
         case "price": return priceAnswer();
@@ -355,7 +361,11 @@
           if (/\b(how long|take all day|time frame|timeframe|turnaround|same day|same-day)\b/.test(t)) return offerLead("I don't have job-length times on hand, since it depends on the vehicle or how many windows. We measure first, then the quote and schedule are set. At the walkthrough we go over cure time and care.", ["Yes, get my quote"]);
           return offerLead("The first step is a quote request: we reply with next steps and a time to measure. I can't promise a date from here, but the team will set one with you.", ["Yes, get my quote"]);
         case "area": touch("area"); return offerLead(areaAnswer(t), ["Yes, get my quote"]);
-        case "warranty": touch("guarantee question"); return offerLead("Our promise is simple: **the most thorough window tint in Naples, guaranteed, or we redo it free.**\nI don't have the fine print in front of me (film maker warranty, what's covered, for how long), so I won't guess. The team will walk you through it with your free quote.", ["Yes, get my quote"]);
+        case "warranty":
+          touch("guarantee question");
+          var fp = guaranteeFinePrint();
+          if (fp) return offerLead("Our promise is simple: **the most thorough window tint in Naples, guaranteed, or we redo it free.**\n" + fp, ["Yes, get my quote"]);
+          return offerLead("Our promise is simple: **the most thorough window tint in Naples, guaranteed, or we redo it free.**\nI don't have the fine print in front of me (film maker warranty, what's covered, for how long), so I won't guess. The team will walk you through it with your free quote.", ["Yes, get my quote"]);
         case "brands": touch("film brands question"); return defer("our film brand and type list");
         case "hours": touch("hours question"); return offerLead("I don't have our hours on hand. Call " + PHONE + " or leave your number and the team will get back to you.", ["Yes, get my quote"]);
         case "payment": touch("payment question"); return defer("payment and deposit details");
@@ -411,12 +421,12 @@
 
     return {
       handle: function (x) { return handle(x); },
-      greeting: function () { return { text: KB.greet, quick: DEMO_QUESTIONS.slice() }; },
+      greeting: function () { return { text: KB.greet, quick: SUGGESTED_QUESTIONS.slice() }; },
       state: ctx
     };
   }
 
-  var DEMO_QUESTIONS = [
+  var SUGGESTED_QUESTIONS = [
     "How much to tint my car?",
     "What tint is legal in Florida?",
     "Will film really cool my house?",
@@ -424,5 +434,5 @@
     "Do you come to Cape Coral, and how does it work?"
   ];
 
-  return { create: create, DEMO_QUESTIONS: DEMO_QUESTIONS, PHONE: PHONE, EMAIL: EMAIL, _norm: norm, _extractPhone: extractPhone, _extractName: extractName };
+  return { create: create, SUGGESTED_QUESTIONS: SUGGESTED_QUESTIONS, PHONE: PHONE, EMAIL: EMAIL, _norm: norm, _extractPhone: extractPhone, _extractName: extractName };
 });

@@ -1,4 +1,4 @@
-/* UI for the "Need a quick answer?" helper. Needs bot.js first. Demo only. */
+/* UI for the "Need a quick answer?" helper. Needs bot.js and lead.js first. */
 (function () {
   "use strict";
   var log = document.getElementById("pc-log");
@@ -52,7 +52,7 @@
       chipsEl.appendChild(b);
     });
   }
-  function demoChipsLeft() { return PCBot.DEMO_QUESTIONS.filter(function (q) { return !asked[q]; }); }
+  function chipsLeft() { return PCBot.SUGGESTED_QUESTIONS.filter(function (q) { return !asked[q]; }); }
 
   function speak(text) {
     if (!speakOn || !("speechSynthesis" in window)) return;
@@ -60,11 +60,14 @@
   }
 
   function saveLead(lead) {
-    var body = { name: lead.name, phone: lead.phone, interest: lead.interest, topics: lead.topics, source: "AI helper chat", transcript: transcript.slice(-14).join("\n") };
-    return fetch("api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); })
-      .then(function () { addNote('Demo only: lead saved to the demo list. Nothing was sent to anyone. <a href="leads.html" target="_blank" rel="noopener">View captured leads</a>'); refreshCount(); })
-      .catch(function () { addNote("Demo note: couldn't reach the demo leads list just now."); });
+    var body = {
+      name: lead.name, phone: lead.phone, service: lead.interest, topics: lead.topics,
+      source: "AI helper chat", transcript: transcript.slice(-14).join("\n"),
+      page: location.href.slice(0, 300)
+    };
+    return window.PCLead.submit(body)
+      .then(function () { addNote("Sent. The team will call you at the number you gave."); })
+      .catch(function () { addNote('Couldn\'t send that just now. Please call <a href="tel:+12392969853">(239) 296-9853</a>.'); });
   }
 
   function send(text) {
@@ -82,7 +85,7 @@
       typing.remove();
       addMsg("bot", r.text);
       speak(r.text);
-      var q = (r.quick && r.quick.length) ? r.quick : (bot.state.lead || bot.state.awaiting ? [] : demoChipsLeft());
+      var q = (r.quick && r.quick.length) ? r.quick : (bot.state.lead || bot.state.awaiting ? [] : chipsLeft());
       setChips(q, (r.quick && r.quick.length) ? "" : (q.length ? "Try asking" : ""));
       if (r.lead) saveLead(r.lead);
       busy = false;
@@ -124,13 +127,6 @@
   addMsg("bot", g.text);
   setChips(g.quick, "Tap a question");
   transcript.length = 0;
-
-  // Leads counter in the ribbon
-  var countEl = document.getElementById("pc-lead-count");
-  function refreshCount() {
-    fetch("api/leads?count=1").then(function (r) { return r.json(); }).then(function (j) { if (countEl) countEl.textContent = j.count; }).catch(function () {});
-  }
-  refreshCount();
 
   // Floating pill when the helper scrolls out of view
   if (pill && "IntersectionObserver" in window) {

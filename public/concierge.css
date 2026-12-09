@@ -37,6 +37,5 @@
 .pc-voice-row[hidden]{display:none}
 .pc-pill{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;background:#4CAF50;color:#0d1a0e;border:0;border-radius:999px;padding:14px 18px;min-height:48px;font:800 14px/1 var(--font-heading);box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer;touch-action:manipulation;display:none}
 .pc-pill.pc-show{display:block}
-.pc-demo-note{font:600 12px/1.4 var(--font-body);color:#5E6660;background:#e7efe6;border-radius:8px;padding:8px 10px;margin:0 0 12px}
 @media (min-width:768px){.pc-helper{padding:28px 48px 12px}.pc-card{padding:24px 24px 18px}.pc-log{max-height:340px}}
 @media (prefers-reduced-motion:reduce){.pc-badge i,.pc-typing b,.pc-iconbtn.pc-listening{animation:none}}

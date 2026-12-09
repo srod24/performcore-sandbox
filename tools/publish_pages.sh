@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# DO NOT use this to replace performcoregroup.com.
+# It force-pushes the gh-pages branch of the sandbox repo only.
+# Domain cutover is a separate step and needs Sean's sign-off. Mail DNS
+# records (MX, SPF, DKIM, DMARC) stay unchanged.
 # Publishes ./public to the gh-pages branch of srod24/performcore-sandbox (GitHub Pages, static mode).
 set -euo pipefail
 cd "$(dirname "$0")/.."
