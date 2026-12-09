@@ -32,7 +32,7 @@ expect("multa", ["¿me pueden poner una multa?"], l => [["multa", /infracción/.
 expect("bot", ["¿eres un robot?"], l => [["honesto", /asistente virtual/.test(l.t)]]);
 expect("casa precio", ["¿cuánto cuesta para mi casa?"], l => [["pie cuadrado", /pie cuadrado/.test(l.t)], ["sin $", !/\$\s?\d/.test(l.t)]]);
 expect("tarda", ["¿cuánto tardan?"], l => [["no promete fecha", /No puedo prometer una fecha|no tengo/i.test(l.t)]]);
-expect("sin marcas", ["¿qué marca de película usan?"], l => [["no adivina", /no voy a adivinar/.test(l.t)]]);
-expect("fallback", ["blablabla zzz"], l => [["no adivina", /no voy a adivinar/.test(l.t)]]);
+expect("sin marcas", ["¿qué marca de película usan?"], l => [["sin marca inventada", !/\b(xpel|llumar|3m)\b/i.test(l.t)], ["teléfono", /296-9853/.test(l.t)]]);
+expect("fallback", ["blablabla zzz"], l => [["teléfono", /296-9853/.test(l.t)], ["formulario", /formulario de cotización/.test(l.t)]]);
 if (fails) { console.log(fails + " failed"); process.exit(1); }
 console.log("bot-es: all passed");

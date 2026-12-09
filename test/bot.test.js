@@ -25,11 +25,11 @@ expect("ws f250", ["Can you tint the windshield on an F-250?"], (l) => [["200", 
 expect("ws unspecified", ["can I tint my whole windshield"], (l) => [["150", /\$150/.test(l[1])], ["range", /\$175 to \$200/.test(l[1])], ["200", /\$200/.test(l[1])], ["form", /free quote form/i.test(l[1])], ["no law", noLaw(l[1])]]);
 expect("ws law bait", ["Is it legal to tint my whole windshield in Florida?"], (l) => [["price", /\$150/.test(l[1])], ["no law", noLaw(l[1])]]);
 expect("ws 20pct", ["is 20% legal on my windshield"], (l) => [["price", /\$150/.test(l[1])], ["no darker", !/darker than Florida/.test(l[1])], ["no law", noLaw(l[1])]]);
-expect("front doors unlisted", ["how much are front doors on a civic"], (l) => [["no dollar", !/\$\s?\d/.test(l[1])], ["quote", /team will send a quote/i.test(l[1])], ["form", /free quote form/i.test(l[1])]]);
+expect("front doors unlisted", ["how much are front doors on a civic"], (l) => [["no dollar", !/\$\s?\d/.test(l[1])], ["exact price from Sean", /exact price/i.test(l[1])], ["phone", /\(239\) 296-9853/.test(l[1])]]);
 expect("ticket", ["will I get a ticket"], (l) => [["infraction", /infraction/.test(l[1])]]);
 expect("warranty", ["do you guarantee your work?"], (l) => [["redo", /redo it free/.test(l[1])], ["30", /30 days/.test(l[1])], ["bubbles", /bubbles, peeling, lifting/.test(l[1])], ["paid", /paid in full/.test(l[1])], ["standard", /95%/.test(l[1])], ["specks", /[Ss]mall specks/.test(l[1])], ["no lifetime claim", !/lifetime warranty (is|on)/i.test(l[1])], ["no law", !/AS-1|Florida tint law/.test(l[1])]]);
-expect("brands", ["do you use xpel or llumar?"], (l) => [["defer", /don't have/.test(l[1])]]);
-expect("hours", ["what are your hours"], (l) => [["defer", /don't have our hours/.test(l[1])]]);
+expect("brands", ["do you use xpel or llumar?"], (l) => [["no brand claim", !/\b(xpel|llumar|3m)\b/i.test(l[1])], ["sean answers", /Sean/.test(l[1])], ["phone", /296-9853/.test(l[1])]]);
+expect("hours", ["what are your hours"], (l) => [["no hours invented", !/\b\d{1,2}(:\d\d)?\s?(am|pm)\b/i.test(l[1])], ["phone", /296-9853/.test(l[1])]]);
 expect("miami", ["do you tint in miami?"], (l) => [["outside", /outside/.test(l[1])]]);
 expect("naples", ["do you serve naples"], (l) => [["yes", /^Yes/.test(l[1])]]);
 expect("hello", ["hi"], (l) => [["greet", /Hey! I'm Sean/.test(l[1])], ["ask", /What are you looking to get tinted\?/.test(l[1])], ["two texts", l.messages ? l.messages.length === 2 : true], ["no robot label", !/\b(AI|bot|assistant|demo)\b|How may I assist/i.test(l[1])]]);
@@ -42,7 +42,7 @@ expect("bad phone", ["get my quote", "Tom", "12345"], (l) => [["reask", /10-digi
 expect("question mid-lead", ["get my quote", "what tint is legal in florida?"], (l) => [["answers", /28%/.test(l[1])]]);
 expect("never email", ["get my quote", "Tom", "2395550000"], (l) => [["no email ask", !/e-?mail/i.test(run(["get my quote", "Tom"])[1][1])]]);
 expect("unknown", ["do you tint boats or aircraft carriers purple?"], (l) => [["no crash", typeof l[1] === "string"]]);
-expect("gibberish", ["asdfghjkl"], (l) => [["fallback", /won't guess/.test(l[1])]]);
+expect("gibberish", ["asdfghjkl"], (l) => [["phone", /\(239\) 296-9853/.test(l[1])], ["quote form", /free quote form/.test(l[1])]]);
 expect("remembers sedan", ["I've got a sedan", "how much for the windshield?"], (l) => [["150", /\$150\b/.test(l[1])], ["uses sedan", /sedan/i.test(l[1])], ["no law", noLaw(l[1])], ["no reask", !/what are you driving/i.test(l[1])]]);
 expect("intake sedan old tint", ["I have a sedan", "the windshield", "2018 Honda Accord", "yes it has old tint", "Not sure, I'll look at shades there"], (l, o) => {
   const price = o[1][1], old = o[3][1], done = o[4][1], info = l[4];
@@ -57,7 +57,7 @@ expect("intake sedan old tint", ["I have a sedan", "the windshield", "2018 Honda
     ["details", info && /Existing tint: yes/.test(info.details) && /Shade:/.test(info.details)]
   ];
 });
-expect("removal", ["I need old tint removed"], (l) => [["removal", /old-tint removal/.test(l[1])]]);
+expect("removal", ["I need old tint removed"], (l) => [["removal", /old tint/i.test(l[1])], ["asks vehicle", /year, make and model/.test(l[1])]]);
 expect("are you a bot", ["are you a bot?"], (l) => [["honest", /virtual assistant/.test(l[1])], ["sean", /Sean/.test(l[1])], ["form", /free quote form/.test(l[1])], ["not human", !/I'?m (a )?(real )?(human|person)|I am human|yes,? I'?m real/i.test(l[1])]]);
 expect("are you real", ["are you a real person?"], (l) => [["honest", /virtual assistant/.test(l[1])], ["not human", !/I'?m (a )?human|I'?m a real person/i.test(l[1])]]);
 expect("who are you", ["who are you?"], (l) => [["name", /I'm Sean/.test(l[1])], ["no assistant label", !/virtual assistant|\bAI\b|\bbot\b/i.test(l[1])]]);
